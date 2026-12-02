@@ -7,17 +7,17 @@
     '让兴趣，在校园相遇。':'Find your people on campus.','发现一场活动，认识一群同好。':'Discover an activity and meet people who share your interests.','你的下一段校园故事，从这里开始。':'Your next campus story starts here.','探索活动':'Explore activities','音乐 / MUSIC':'MUSIC','运动 / SPORTS':'SPORTS','创造 / CREATE':'CREATE','一起':'Make it','发生。':'happen.','西南交通大学 · 社团活动平台':'Southwest Jiaotong University · Club Activities',
     '关闭':'Close','使用账号或注册时的昵称和密码登录。':'Sign in with your account or registered nickname and password.','账号或昵称':'Username or nickname','密码':'Password','没有账号？注册':'No account? Register','本地演示账号':'Local demo accounts','密码均为 demo1234。点击填入账号后，再确认登录。':'Demo passwords are demo1234. Select an account and sign in.',
     '学生':'Student','社团':'Club','老师':'Teacher','教师':'Teacher','管理员':'Administrator','社团工作人员':'Club organiser','审核老师':'Teacher','学生（含社团负责人）':'Students and club organisers',
-    '昵称将作为登录账号。学生注册后可登录；其他身份需管理员审核。':'Your nickname is your username. Students can sign in after registration; other roles require administrator approval.','昵称':'Nickname','个人身份':'Role','Student（学生）':'Student','Club holder（社团负责人）':'Club organiser','Teacher（教师）':'Teacher','Admin（管理员）':'Administrator',
+    '昵称将作为登录账号。学生注册后可登录；其他身份需管理员审核。':'Your nickname is your username. Students can sign in after registration; other roles require administrator approval.','昵称':'Nickname','个人身份':'Role','Student（学生）':'Student','Club holder（社团负责人）':'Club organiser','Teacher（教师）':'Teacher','Admin（管理员）':'Administrator','申请加入：':'Applying to join: ','申请时间：':'Applied: ','申请身份：':'Requested role: ','所属社团：':'Club: ','申请审核中：':'Applications pending: ',
     '申请加入社团（可稍后申请）':'Apply to join a club (optional)','所属社团（必选）':'Club (required)','暂无社团，稍后申请':'No club for now','设置密码':'Set password','确认密码':'Confirm password','提交注册':'Register','已有账号？登录':'Already registered? Sign in',
     '发现活动':'Discover activities','社团公告':'Club announcements','站内收件箱':'Inbox','我的报名':'My registrations','我的社团':'My clubs','全部社团':'All clubs','社团活动':'Club activities','创建活动':'Create activity','申请新社团':'Apply for a new club','成员审核':'Membership review','管理公告':'Manage announcements','审核记录':'Review history','审核活动':'Review activities','已通过活动':'Approved activities','社团申请':'Club applications','负责人名单':'Club organisers','公告审核':'Review announcements','账号管理':'Manage accounts','注册审核':'Review registrations','全部活动':'All activities','创建账号':'Create account',
     '待审核':'Pending','已发布':'Published','已驳回':'Rejected','已取消':'Cancelled','未开始':'Not started','结束时间未设置':'End time not set','进行中':'In progress','已结束':'Ended',
-    '仅限本社团成员':'Club members only','仅限本社团成员报名':'Only club members may register','活动详情':'Activity details','分享及海报':'Share and poster','修改记录':'Change history','编辑并重新送审':'Edit and resubmit','报名名单':'Participants','取消活动':'Cancel activity','报名参加':'Register','已报名':'Registered','登录报名':'Sign in to register','登录后报名':'Sign in to register','地点：':'Location: ',
+    '仅限本社团成员':'Club members only','仅限本社团成员报名':'Only club members may register','（仅限本社团成员）':' (club members only)','参加条件：':'Eligibility: ','活动详情':'Activity details','分享及海报':'Share and poster','修改记录':'Change history','编辑并重新送审':'Edit and resubmit','报名名单':'Participants','取消活动':'Cancel activity','报名参加':'Register','已报名':'Registered','登录报名':'Sign in to register','登录后报名':'Sign in to register','地点：':'Location: ',
     '编辑社团活动':'Edit club activity','创建社团活动':'Create club activity','提交后将进入老师的审核列表':'Submitted activities are sent to teachers for review','活动名称':'Activity title','例如：周末吉他交流会':'For example: Weekend guitar meetup','活动简介':'Description','介绍活动内容和安排':'Describe the activity and its schedule','活动分类':'Category','地点':'Location','人数上限':'Capacity','报名截止时间':'Registration deadline','活动开始时间':'Start time','活动结束时间':'End time',
     '音乐':'Music','运动':'Sports','学术':'Academic','艺术':'Arts','公益':'Volunteering','其他':'Other','参加条件（文字说明）':'Eligibility (description)','本校在读学生':'Current students','日期按北京时间填写。仅勾选的社团成员限制会自动校验；其他文字条件需组织者自行核实。':'Times are in Beijing time. Only the club membership restriction is checked automatically; organisers must verify other requirements.','提交审核':'Submit for review','放弃修改':'Discard changes','修改后活动将重新审核，已有报名保留。':'Edited activities must be reviewed again; existing registrations are retained.',
     '为账号分配角色和所属社团':'Assign a role and club to the account','账号':'Username','3–30 位字母、数字或下划线':'3–30 letters, numbers or underscores','姓名':'Name','初始密码':'Initial password','角色':'Role','所属社团':'Club','正在加载…':'Loading…',
     '搜索活动或社团':'Search activities or clubs','搜索活动名称或社团…':'Search by activity or club…','活动日期':'Activity date','兴趣分类':'Category','全部':'All','搜索':'Search','你还没有加入社团':'You have not joined a club yet','查看我的社团':'View my clubs','浏览并选择想加入的社团。':'Browse and apply to join clubs.','浏览全部社团':'Browse all clubs','暂时没有符合条件的活动':'No matching activities yet',
     '管理社团公告':'Manage club announcements','发布新公告':'Create announcement','标题':'Title','正文':'Content','提交教师审核':'Submit for teacher review','修改已发布公告后需要重新审核。':'Published announcements must be reviewed again after editing.','暂无公告':'No announcements','编辑公告并重新送审':'Edit and resubmit announcement',
-    '审核意见':'Review comment','驳回时必须填写':'Required when rejecting','驳回时必须填写原因':'A reason is required when rejecting','通过并发布':'Approve and publish','驳回':'Reject','记录活动、社团和公告的每次审核':'Activity, club and announcement reviews','暂无审核记录':'No review history','无':'None',
+    '审核意见':'Review comment','审核意见：':'Review comment: ','审核人：':'Reviewer: ','意见：':'Comment: ','驳回时必须填写':'Required when rejecting','驳回时必须填写原因':'A reason is required when rejecting','通过并发布':'Approve and publish','驳回':'Reject','记录活动、社团和公告的每次审核':'Activity, club and announcement reviews','暂无审核记录':'No review history','无':'None','审核通过':'Approved','请补充活动信息':'Please provide additional activity information','活动':'Activity','公告':'Announcement','本校学生':'University students','ACM社团成员':'ACM club members','示例：活动信息已更新':'Example: activity details have been updated',
     '报名、社团审核、活动变更与取消通知':'Registration, membership and activity updates','已读':'Read','未读':'Unread','标记已读':'Mark as read','暂无消息':'No messages',
     '审核通过后账号将转入新社团':'Your account will move to the new club after approval','社团名称':'Club name','社团简介':'Club description','若原社团已有活动，需先安排其他在职负责人，才能转入新社团。':'If your current club has activities, another active organiser must be assigned before you can transfer.','提交申请':'Submit application','申请记录':'Application history','暂无申请记录':'No applications','暂无':'None yet','社团申请审核':'Review club applications','通过':'Approve','没有待审核的申请':'No applications awaiting review',
     '社团负责人名单':'Club organisers','状态':'Status','正常':'Active','已禁用':'Disabled','暂无负责人':'No organisers','已加入':'Joined','申请审核中':'Application pending','尚未加入':'Not joined','申请加入':'Apply to join','你还没有加入社团，请前往“全部社团”选择。':'You have not joined a club. Browse All clubs to apply.','通过申请':'Approve application','驳回申请':'Reject application','暂无待审核的成员申请':'No membership applications awaiting review',
@@ -40,13 +40,13 @@
   const attributeOriginal = new WeakMap();
   const activityCache = new Map(), activityRequests = new Map(), translationQueue = [];
   let translationsRunning = 0;
-  const translationKey = (id, field, source) => JSON.stringify([id, field, source]);
-  window.cachedActivityTranslation = (id, field, source) => activityCache.get(translationKey(id, field, source)) || '';
+  const translationKey = (scope, id, field, source) => JSON.stringify([scope, id, field, source]);
+  window.cachedActivityTranslation = (id, field, source) => activityCache.get(translationKey('activities', id, field, source)) || '';
   function pumpTranslations() {
     while (translationsRunning < 2 && translationQueue.length) {
-      const {id, field, source, key, resolve} = translationQueue.shift();
+      const {scope, id, field, source, key, resolve} = translationQueue.shift();
       translationsRunning++;
-      fetch(`/api/activities/${encodeURIComponent(id)}/translation?field=${encodeURIComponent(field)}`)
+      fetch(`/api/${scope}/${encodeURIComponent(id)}/translation?field=${encodeURIComponent(field)}`)
         .then(response => response.ok ? response.json() : null)
         .then(result => {
           if (!result?.translated || result.source !== source || typeof result.text !== 'string') return null;
@@ -58,16 +58,24 @@
         });
     }
   }
-  function requestTranslation(id, field, source) {
-    const key = translationKey(id, field, source);
+  function requestTranslation(id, field, source, scope = 'activities') {
+    if (!['activities', 'posts', 'clubs', 'messages', 'reviews', 'club-applications'].includes(scope)) return Promise.resolve(null);
+    const key = translationKey(scope, id, field, source);
     if (activityCache.has(key)) return Promise.resolve(activityCache.get(key));
     if (activityRequests.has(key)) return activityRequests.get(key);
-    const pending = new Promise(resolve => { translationQueue.push({id, field, source, key, resolve}); });
+    const pending = new Promise(resolve => { translationQueue.push({scope, id, field, source, key, resolve}); });
     activityRequests.set(key, pending); pumpTranslations();
     return pending;
   }
   window.requestActivityTranslation = requestTranslation;
   let language = localStorage.getItem('campus-language') === 'en' ? 'en' : 'zh';
+  const knownActivity = value => window.activityTranslation?.('title', value) || value;
+  const knownComment = value => en[value] || value;
+  function translateChanges(value) {
+    return value.split('；').map(change => change.replace(/^开始时间：/, 'Start time: ').replace(/^结束时间：/, 'End time: ')
+      .replace(/^地点：/, 'Location: ').replace(/^名称：/, 'Title: ').replace(/^人数上限：/, 'Capacity: ')
+      .replace(/^分类：(.+) → (.+)$/, (_, a, b) => `Category: ${window.activityTranslation?.('category', a) || a} → ${window.activityTranslation?.('category', b) || b}`)).join('; ');
+  }
   const patterns = [
     [/^(\d+) 场已发布活动$/, '$1 published activities'], [/^(\d+) 场活动$/, '$1 activities'], [/^(\d+) 项待处理$/, '$1 awaiting review'], [/^(\d+) 个社团$/, '$1 clubs'], [/^(\d+) 个账号$/, '$1 accounts'], [/^(\d+) 条$/, '$1 items'], [/^(\d+) 人$/, '$1 people'],
     [/^显示 (\d+) 个账号$/, 'Showing $1 accounts'], [/^显示 (\d+) 场活动$/, 'Showing $1 activities'], [/^(\d+) 条未读消息，请在站内收件箱查看$/, '$1 unread messages. Open your inbox.'], [/^(.*?)，(\d+) 条未读消息$/, (_, label, n) => `${en[label] || label}, ${n} unread messages`], [/^(.*?)，(\d+) 项待处理$/, (_, label, n) => `${en[label] || label}, ${n} pending`],
@@ -75,23 +83,23 @@
     [/^已报名 (\d+) \/ (\d+) 人（剩余 (\d+) 人）$/, '$1 / $2 registered ($3 places left)'],
     [/^活动进度：(.+)$/, (_, value) => `Status: ${en[value] || value}`], [/^活动信息已变更：(.+)$/, 'Activity updated: $1'],
     [/^报名截止\s+(.+)$/, 'Registration deadline: $1'], [/^地点\s+(.+)$/, 'Location: $1'], [/^时间\s+(.+)$/, (_, value) => `Time: ${value.replace(' 至 ', ' to ')}`],
-    [/^审核意见：(.+)$/, (_, value) => `Review comment: ${en[value] || value}`], [/^审核人：(.+)$/, 'Reviewer: $1'], [/^意见：(.+)$/, (_, value) => `Comment: ${en[value] || value}`],
+    [/^审核意见：(.+)$/, (_, value) => `Review comment: ${knownComment(value)}`], [/^审核人：(.+)$/, 'Reviewer: $1'], [/^意见：(.+)$/, (_, value) => `Comment: ${knownComment(value)}`],
     [/^申请审核中：(.+)$/, 'Applications pending: $1'], [/^申请未通过：(.+)$/, 'Application rejected: $1'], [/^申请加入：(.+)$/, 'Applying to join: $1'], [/^申请时间：(.+)$/, 'Applied: $1'], [/^提交人：(.+)$/, 'Submitted by: $1'],
     [/^有新的活动待审核：(.+)$/, 'New activity awaiting review: $1'], [/^有活动修改后待重新审核：(.+)$/, 'Updated activity awaiting review: $1'], [/^有新的公告待审核：(.+)$/, 'New announcement awaiting review: $1'], [/^有新的社团申请待审核：(.+)$/, 'New club application awaiting review: $1'], [/^有新的身份注册申请待审核：(.+)$/, 'New role application awaiting review: $1'],
-    [/^恭喜成功报名「(.+)」活动，请同学们注意活动地点并合理安排时间。$/, 'Congratulations! You have registered for “$1”. Please check the location and plan your time.'],
-    [/^报名活动「(.+)」失败：(.+)。$/, (_, title, reason) => `Registration for “${title}” failed: ${en[reason] || reason}.`], [/^活动「(.+)」已取消$/, 'Activity “$1” has been cancelled.'],
+    [/^恭喜成功报名「(.+)」活动，请同学们注意活动地点并合理安排时间。$/, (_, title) => `Congratulations! You have registered for “${knownActivity(title)}”. Please check the location and plan your time.`],
+    [/^报名活动「(.+)」失败：(.+)。$/, (_, title, reason) => `Registration for “${knownActivity(title)}” failed: ${en[reason] || reason}.`], [/^活动「(.+)」已取消$/, (_, title) => `Activity “${knownActivity(title)}” has been cancelled.`],
     [/^已提交加入「(.+)」的申请，请等待社团负责人审核。$/, 'Your application to join “$1” was submitted for organiser review.'], [/^欢迎加入「(.+)」！你的申请已通过，可以在我的社团中查看。$/, 'Welcome to “$1”! Your membership was approved.'], [/^加入「(.+)」的申请未通过：(.+)。$/, 'Your application to join “$1” was rejected: $2.'],
     [/^(.+)申请加入「(.+)」，请在成员审核中处理。$/, '$1 applied to join “$2”. Please review the membership application.'],
     [/^活动「(.+)」已通过审核$/, 'Activity “$1” was approved.'], [/^公告「(.+)」已通过审核$/, 'Announcement “$1” was approved.'], [/^社团申请「(.+)」已通过$/, 'Club application “$1” was approved.'],
     [/^活动「(.+)」未通过审核：(.+)$/, 'Activity “$1” was rejected: $2'], [/^公告「(.+)」未通过审核：(.+)$/, 'Announcement “$1” was rejected: $2'], [/^社团申请「(.+)」未通过：(.+)$/, 'Club application “$1” was rejected: $2'],
-    [/^活动「(.+)」的结束时间已更新为 (.+)$/, 'Activity “$1” end time changed to $2'], [/^活动「(.+)」重新审核已通过$/, 'Activity “$1” passed review again.'], [/^活动「(.+)」重新审核未通过$/, 'Activity “$1” did not pass review again.'],
-    [/^活动「(.+)」已修改并重新送审：(.+)$/, 'Activity “$1” was updated and resubmitted: $2'], [/^活动提醒：「(.+)」将于 (.+) 开始，地点：(.+)$/, 'Reminder: “$1” starts at $2. Location: $3'],
-    [/^报名截止：(.+)$/, 'Registration deadline: $1'], [/^活动开始：(.+)$/, 'Starts: $1'], [/^开始时间：(.+)$/, 'Start time: $1'], [/^地点：(.+)$/, 'Location: $1'], [/^参加条件：(.+)$/, 'Eligibility: $1'], [/^人数上限：(.+)$/, 'Capacity: $1'], [/^人数：(.+)$/, 'Participants: $1'], [/^活动链接：$/, 'Activity link:'],
-    [/^(.+) · (已读|未读)$/, (_, date, status) => `${date} · ${en[status]}`], [/^申请身份：(学生|社团工作人员|审核老师|管理员)(?: · 所属社团：(.+))?$/, (_, role, club) => `Requested role: ${en[role]}${club ? ` · Club: ${club}` : ''}`], [/^申请加入：(.+) · 申请时间：(.+)$/, 'Applying to join: $1 · Applied: $2'], [/^(活动|公告|社团) · (.+) · (通过|驳回)$/, (_, kind, title, decision) => `${en[kind] || kind} · ${title} · ${en[decision]}`],
+    [/^活动「(.+)」的结束时间已更新为 (.+)$/, (_, title, date) => `Activity “${knownActivity(title)}” end time changed to ${date}`], [/^活动「(.+)」重新审核已通过$/, (_, title) => `Activity “${knownActivity(title)}” passed review again.`], [/^活动「(.+)」重新审核未通过$/, (_, title) => `Activity “${knownActivity(title)}” did not pass review again.`],
+    [/^活动「(.+)」已修改并重新送审：(.+)$/, (_, title, changes) => `Activity “${knownActivity(title)}” was updated and resubmitted: ${translateChanges(changes)}`], [/^活动提醒：「(.+)」将于 (.+) 开始，地点：(.+)$/, (_, title, date, place) => `Reminder: “${knownActivity(title)}” starts at ${date}. Location: ${window.activityTranslation?.('location', place) || place}`],
+    [/^报名截止：(.+)$/, 'Registration deadline: $1'], [/^活动开始：(.+)$/, 'Starts: $1'], [/^开始时间：(.+)$/, 'Start time: $1'], [/^地点：(.+)$/, 'Location: $1'], [/^参加条件：(.+)$/, (_, value) => { const suffix = '（仅限本社团成员）'; const memberOnly = value.endsWith(suffix); const base = memberOnly ? value.slice(0, -suffix.length) : value; return `Eligibility: ${en[base] || base}${memberOnly ? ' (club members only)' : ''}`; }], [/^人数上限：(.+)$/, 'Capacity: $1'], [/^人数：(.+)$/, 'Participants: $1'], [/^活动链接：$/, 'Activity link:'],
+    [/^(.+) · (已读|未读)$/, (_, date, status) => `${date} · ${en[status]}`], [/^申请身份：(学生|社团工作人员|审核老师|管理员)(?: · 所属社团：(.+))?$/, (_, role, club) => `Requested role: ${en[role]}${club ? ` · Club: ${club}` : ''}`], [/^申请加入：(.+) · 申请时间：(.+)$/, 'Applying to join: $1 · Applied: $2'], [/^(活动|公告|社团) · (.+) · (通过|驳回)$/, (_, kind, title, decision) => `${en[kind] || kind} · ${window.activityTranslation?.(kind === '活动' ? 'title' : kind === '公告' ? 'post' : 'club', title) || title} · ${en[decision]}`],
     [/^注册申请未通过：(.+)。请重新注册或联系管理员$/, 'Registration rejected: $1. Please reapply or contact an administrator.'], [/^请求失败 \((\d+)\)$/, 'Request failed ($1)']
   ];
-  function translate(value) {
-    if (language !== 'en' || !value) return value;
+  function translate(value, requestedLanguage = language) {
+    if (requestedLanguage !== 'en' || !value) return value;
     const match = value.match(/^(\s*)([\s\S]*?)(\s*)$/);
     const core = match[2];
     if (Object.hasOwn(en, core)) return match[1] + en[core] + match[3];
@@ -101,9 +109,10 @@
     return value;
   }
   window.translateUI = translate;
+  window.translateSystemToEnglish = value => translate(value, 'en');
   window.getCampusLanguage = () => language;
   function translateText(node) {
-    if (!node.parentElement || node.parentElement.closest('script,style,textarea,.card-description,.detail-description,.card-banner,#register-club option,#club-field option,td:first-child,td:nth-child(2),td:nth-child(4),[data-i18n-skip],#language-toggle,#auth-language-toggle')) return;
+    if (!node.parentElement || node.parentElement.closest('script,style,textarea,.card-description,.detail-description,.card-banner,#register-club option,#club-field option,[data-i18n-skip],#language-toggle,#auth-language-toggle')) return;
     if (node.parentElement.matches('article h3,.review-form h3,.club-review-form h3,.account-review-form h3,.membership-review-form h3')) return;
     const current = node.nodeValue;
     const entry = original.get(node);
@@ -116,9 +125,10 @@
     if (element.id === 'language-toggle' || element.id === 'auth-language-toggle') return;
     if (element.hasAttribute('data-bilingual-zh')) {
       const {activityId, translationField, bilingualZh} = element.dataset;
+      const scope = element.dataset.translationScope || 'activities';
       if (language === 'en' && !element.dataset.bilingualEn && activityId && /[\u3400-\u9fff]/.test(bilingualZh) && !element.dataset.translationState) {
         element.dataset.translationState = 'pending';
-        requestTranslation(activityId, translationField, bilingualZh).then(text => {
+        requestTranslation(activityId, translationField, bilingualZh, scope).then(text => {
           if (!element.isConnected || element.dataset.bilingualZh !== bilingualZh) return;
           if (text) { element.dataset.bilingualEn = text; element.dataset.translationState = 'done'; }
           else element.dataset.translationState = 'failed';

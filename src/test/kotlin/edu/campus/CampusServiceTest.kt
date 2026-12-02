@@ -3,6 +3,8 @@ package edu.campus
 import edu.campus.model.*
 import edu.campus.repository.LocalRepository
 import edu.campus.service.*
+import edu.campus.routes.translated
+import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
 import java.time.LocalDateTime
@@ -14,12 +16,60 @@ class CampusServiceTest {
     @TempDir lateinit var directory: Path
     private val instant = LocalDateTime.of(2030, 1, 1, 12, 0)
     private fun service() = CampusService(LocalRepository(directory.resolve("state.json"))) { instant }
+    @Test fun `translation masks known identities and falls back if markers are lost`() = runBlocking {
+        val svc = service()
+        val requests = mutableListOf<String>()
+        val translator = ActivityTranslation { input -> requests.add(input); input.replace("请联系", "Please contact ") }
+        val result = translated("请联系林同学", svc, translator)
+        assertTrue(result.translated)
+        assertEquals("Please contact 林同学", result.text)
+        assertTrue(requests.none { it.contains("林同学") })
+        assertFalse(translated("密码：12345678", svc, translator).translated)
+        assertEquals(1, requests.size)
+        val lostMarker = ActivityTranslation { "English without the marker" }
+        val fallback = translated("请联系林同学", svc, lostMarker)
+        assertFalse(fallback.translated)
+        assertEquals("请联系林同学", fallback.text)
+    }
+    @Test fun `private translation sources are scoped and identifying data is masked`() {
+        val svc = service()
+        val event = svc.create("u-club", request())
+        val message = svc.messages("u-teacher").single { it.targetTab == "review" }
+        assertEquals(message.text, svc.privateTranslationSource("u-teacher", "messages", message.id, "text"))
+        assertRule(404) { svc.privateTranslationSource("u-student", "messages", message.id, "text") }
+        assertRule(400) { svc.privateTranslationSource("u-teacher", "messages", message.id, "password") }
+        svc.review("u-teacher", event.id, ReviewRequest(true, "请联系林同学"))
+        val review = svc.reviewHistory("u-teacher").single { it.targetId == event.id }
+        assertEquals("请联系林同学", svc.privateTranslationSource("u-club", "reviews", review.id, "comment"))
+        assertRule(403) { svc.privateTranslationSource("u-student", "reviews", review.id, "comment") }
+        val clubApplication = svc.applyClub("u-club", ClubApplicationRequest("测试社团", "社团测试简介"))
+        assertEquals("社团测试简介", svc.privateTranslationSource("u-teacher", "club-applications", clubApplication.id, "description"))
+        assertRule(403) { svc.privateTranslationSource("u-student", "club-applications", clubApplication.id, "description") }
+        val masked = assertNotNull(svc.maskTranslation("请联系林同学，student，13812345678 或 demo@example.com"))
+        listOf("林同学", "student", "13812345678", "demo@example.com").forEach { assertFalse(masked.text.contains(it)) }
+        assertEquals(4, masked.originals.size)
+        assertNull(svc.maskTranslation("密码：test1234"))
+        assertNull(svc.maskTranslation("我的账号是 123456"))
+    }
+    @Test fun `announcement translation respects publication and role permissions`() {
+        val svc = service()
+        val post = svc.savePost("u-club", null, ClubPostRequest("社团公告", "公告内容"))
+        assertEquals(post.title, svc.postTranslationSource(post.id, "u-club", "title"))
+        assertEquals(post.content, svc.postTranslationSource(post.id, "u-teacher", "description"))
+        assertRule(403) { svc.postTranslationSource(post.id, null, "title") }
+        assertRule(403) { svc.postTranslationSource(post.id, "u-student", "description") }
+        assertRule(400) { svc.postTranslationSource(post.id, "u-teacher", "password") }
+        svc.reviewPost("u-teacher", post.id, ReviewRequest(true))
+        assertEquals(post.title, svc.postTranslationSource(post.id, null, "title"))
+        assertEquals("吉他社", svc.clubTranslationSource("guitar"))
+    }
     @Test fun `translation source checks access to unpublished activities`() {
         val svc = service()
         val event = svc.create("u-club", request())
         assertEquals(event.title, svc.translationSource(event.id, "u-club", "title"))
         assertEquals(event.description, svc.translationSource(event.id, "u-teacher", "description"))
         assertEquals(event.location, svc.translationSource(event.id, "u-teacher", "location"))
+        assertEquals(event.requirements, svc.translationSource(event.id, "u-teacher", "requirements"))
         assertRule(403) { svc.translationSource(event.id, null, "title") }
         assertRule(403) { svc.translationSource(event.id, "u-student", "description") }
         assertRule(403) { svc.translationSource(event.id, null, "location") }

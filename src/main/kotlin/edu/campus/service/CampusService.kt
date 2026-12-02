@@ -8,6 +8,7 @@ import java.time.ZoneId
 import java.util.UUID
 
 class RuleViolation(val status: Int, override val message: String) : RuntimeException(message)
+data class MaskedTranslation(val text: String, val originals: Map<String, String>)
 
 class CampusService(private val repository: LocalRepository, private val now: () -> LocalDateTime = {
     LocalDateTime.now(ZoneId.of("Asia/Shanghai"))
@@ -302,8 +303,66 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             "description" -> event.description
             "club" -> s.clubs.find { it.id == event.clubId }?.name ?: ""
             "location" -> event.location
+            "requirements" -> event.requirements
+            "reviewComment" -> event.reviewComment
             else -> fail(400, "请求格式不正确，请检查输入")
         }
+    }
+    fun postTranslationSource(postId: String, viewerId: String?, field: String): String = repository.read { s ->
+        val post = s.posts.find { it.id == postId } ?: fail(404, "公告不存在")
+        val viewer = viewerId?.let { id -> s.users.find { it.id == id && it.enabled } }
+        requireRule(post.status == ActivityStatus.APPROVED || viewer != null && (
+            viewer.role == Role.TEACHER || viewer.role == Role.ADMIN ||
+                viewer.role == Role.CLUB_STAFF && viewer.clubId == post.clubId
+        ), 403, "当前账号没有此操作权限")
+        when (field) {
+            "title" -> post.title
+            "description" -> post.content
+            "reviewComment" -> post.reviewComment
+            else -> fail(400, "请求格式不正确，请检查输入")
+        }
+    }
+    fun clubTranslationSource(clubId: String): String = repository.read { s ->
+        s.clubs.find { it.id == clubId }?.name ?: fail(404, "社团不存在")
+    }
+    fun privateTranslationSource(viewerId: String, kind: String, itemId: String, field: String): String = repository.read { s ->
+        val viewer = actor(s, viewerId)
+        when (kind) {
+            "messages" -> {
+                requireRule(field == "text", 400, "请求格式不正确，请检查输入")
+                s.notifications.find { it.id == itemId && it.userId == viewer.id }?.text ?: fail(404, "消息不存在")
+            }
+            "reviews" -> {
+                requireRule(field == "comment", 400, "请求格式不正确，请检查输入")
+                requireRule(viewer.role in listOf(Role.ADMIN, Role.TEACHER, Role.CLUB_STAFF), 403, "当前账号没有此操作权限")
+                val review = s.reviews.find { it.id == itemId } ?: fail(404, "审核记录不存在")
+                requireRule(viewer.role != Role.CLUB_STAFF || viewer.clubId == review.clubId, 403, "当前账号没有此操作权限")
+                review.comment
+            }
+            "club-applications" -> {
+                val application = s.clubApplications.find { it.id == itemId } ?: fail(404, "社团申请不存在")
+                requireRule(viewer.role == Role.ADMIN || viewer.role == Role.TEACHER || viewer.role == Role.CLUB_STAFF && application.applicantId == viewer.id, 403, "当前账号没有此操作权限")
+                when (field) { "name" -> application.name; "description" -> application.description; "comment" -> application.comment; else -> fail(400, "请求格式不正确，请检查输入") }
+            }
+            else -> fail(400, "请求格式不正确，请检查输入")
+        }
+    }
+    fun maskTranslation(source: String): MaskedTranslation? = repository.read { s ->
+        // Do not transmit text that appears to contain authentication secrets.
+        if (Regex("密码|口令|验证码|密钥|令牌|账号|帐号|学号|用户名|(?i:password|passcode|secret|api[_ -]?key|access[_ -]?token|username|account)").containsMatchIn(source)) return@read null
+        val names = (s.users.flatMap { listOf(it.name, it.username) } + s.accountApplications.map { it.nickname })
+            .filter { it.isNotBlank() && source.contains(it, ignoreCase = true) }.distinct().sortedByDescending { it.length }
+        val patterns = names.map { Regex.escape(it) } + listOf("[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}", "(?<!\\d)1[3-9]\\d{9}(?!\\d)")
+        val originals = linkedMapOf<String, String>()
+        val matcher = Regex(patterns.joinToString("|"), RegexOption.IGNORE_CASE)
+        val text = matcher.replace(source) { match ->
+            var marker: String
+            do { marker = "ZXQPRIVATE${java.util.UUID.randomUUID().toString().replace("-", "")}QXZ" }
+            while (source.contains(marker, ignoreCase = true))
+            originals[marker] = match.value
+            marker
+        }
+        MaskedTranslation(text, originals)
     }
     fun myActivities(id: String): List<ActivityView> = repository.read { s ->
         val user = actor(s, id, Role.CLUB_STAFF)

@@ -11,6 +11,15 @@ import io.ktor.server.sessions.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+internal suspend fun translated(source: String, service: CampusService, translator: ActivityTranslation): ContentTranslation {
+    val masked = service.maskTranslation(source) ?: return ContentTranslation(source, false, source)
+    val result = withContext(Dispatchers.IO) { translator.translate(masked.text) } ?: return ContentTranslation(source, false, source)
+    if (masked.originals.keys.any { !result.contains(it) }) return ContentTranslation(source, false, source)
+    var restored: String = result
+    masked.originals.forEach { (marker, original) -> restored = restored.replace(marker, original) }
+    return ContentTranslation(restored, true, source)
+}
+
 fun Route.authRoutes(service: CampusService) {
     val translator = ActivityTranslation()
     get("/api/config") {
@@ -33,7 +42,17 @@ fun Route.authRoutes(service: CampusService) {
     get("/api/activities") { call.respond(service.published(call.request.queryParameters["q"].orEmpty(), call.request.queryParameters["category"].orEmpty())) }
     get("/api/activities/{id}/translation") {
         val source = service.translationSource(call.recordId(), call.sessions.get<LoginSession>()?.userId, call.request.queryParameters["field"].orEmpty())
-        val translated = withContext(Dispatchers.IO) { translator.translate(source) }
-        call.respond(ContentTranslation(translated ?: source, translated != null, source))
+        call.respond(translated(source, service, translator))
     }
+    get("/api/posts/{id}/translation") {
+        val source = service.postTranslationSource(call.recordId(), call.sessions.get<LoginSession>()?.userId, call.request.queryParameters["field"].orEmpty())
+        call.respond(translated(source, service, translator))
+    }
+    get("/api/clubs/{id}/translation") {
+        val source = service.clubTranslationSource(call.recordId())
+        call.respond(translated(source, service, translator))
+    }
+    get("/api/messages/{id}/translation") { call.respond(translated(service.privateTranslationSource(call.userId(), "messages", call.recordId(), call.request.queryParameters["field"].orEmpty()), service, translator)) }
+    get("/api/reviews/{id}/translation") { call.respond(translated(service.privateTranslationSource(call.userId(), "reviews", call.recordId(), call.request.queryParameters["field"].orEmpty()), service, translator)) }
+    get("/api/club-applications/{id}/translation") { call.respond(translated(service.privateTranslationSource(call.userId(), "club-applications", call.recordId(), call.request.queryParameters["field"].orEmpty()), service, translator)) }
 }

@@ -29,6 +29,15 @@
     '犀浦校区图书馆1号报告厅':'Xipu Campus Library · Lecture Hall 1',
     '西部操场':'West Sports Ground'
   };
+  const requirements = {'不限':'Open to all','本校在读学生':'Current students','本校学生':'University students','ACM社团成员':'ACM club members'};
+  const posts = { '虚构的公告内容':'Fictional announcement content for the course demonstration.' };
+  for (let i = 1; i <= 6; i++) posts[`【演示】示例社团公告${i}`] = `[Demo] Club Announcement ${i}`;
+  const clubApplications = {
+    '示例社团申请':'Example club application',
+    '示例：用于展示社团申请状态':'Example: demonstrating club application statuses',
+    '为舞蹈爱好者聚集地！欢迎各位成为社团的一员！':'A meeting place for dance lovers. Everyone is welcome to join!'
+  };
+  for (let i = 1; i <= 4; i++) clubApplications[`【演示】示例申请社团${i}`] = `[Demo] Sample Club Application ${i}`;
   const groups = ['Comics Association','Pottery Club','Photography Association','Hanfu Club','Tea Culture Association','ACM Association','Basketball Association','Table Tennis Association'];
   const chinese = ['漫画协会','陶艺社','摄影协会','汉服社','茶文化协会','ACM协会','篮球协会','乒乓球协会'];
   for (let i = 0; i < 24; i++) {
@@ -36,6 +45,10 @@
     titles[`【演示】${chinese[group]}交流活动${num}`] = `[Demo] ${groups[group]} Meetup ${num}`;
     descriptions[`课程展示用的虚构活动${String(i + 1).padStart(2, '0')}`] = `Fictional activity ${String(i + 1).padStart(2, '0')} for the course demonstration.`;
   }
-  const translations = {club: clubs, title: titles, description: descriptions, category: categories, location: locations};
-  window.activityTranslation = (type, value) => translations[type]?.[value] || '';
+  const translations = {club: clubs, title: titles, description: descriptions, category: categories, location: locations, requirements, post: posts, application: clubApplications};
+  window.activityTranslation = (type, value) => {
+    const direct = translations[type]?.[value];
+    if (direct) return direct;
+    return '';
+  };
 })();
