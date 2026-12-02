@@ -1,0 +1,2697 @@
+{
+    "users": [
+        {
+            "id": "u-student",
+            "username": "student",
+            "name": "林同学",
+            "passwordHash": "p6eiOL8ccRGzMe3npt816Q==:PuPrsCMxtQRNgJ+qV0Dim+pPZ7qceTKiKCXyqecsiBk=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "u-club",
+            "username": "club",
+            "name": "社团负责人",
+            "passwordHash": "EM9o57yfQZ8Q+XvEEx4lmg==:o4w6adZ+IsK2ansHQPSm5aIIx3R8A7icrhFaXnvEBjE=",
+            "role": "CLUB_STAFF",
+            "clubId": "guitar"
+        },
+        {
+            "id": "u-teacher",
+            "username": "teacher",
+            "name": "审核老师",
+            "passwordHash": "hDaXjDPlovF8MAYF7OZe4A==:6sVOteISzQ6NOHUzHs1mb+7PnN7AXt67eFWtS80pZ6g=",
+            "role": "TEACHER"
+        },
+        {
+            "id": "u-admin",
+            "username": "admin",
+            "name": "系统管理员",
+            "passwordHash": "1tT/VEjiXkRX8tYkkO+pXA==:331Z8WFg4IVXCVXV5v+SgnmDGjtqkjbkup7tSHnXssc=",
+            "role": "ADMIN"
+        },
+        {
+            "id": "141e0a7d-6f6b-4674-9286-0714277b6a7a",
+            "username": "学生1",
+            "name": "学生1",
+            "passwordHash": "16XCArJACJrAAyOWTgKMbg==:hUY9KBN+X/R9FnnAB+FhgL5cwD8yWadisqgucJam/1s=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "30845c1a-4610-4aa8-a422-b7bf16676c52",
+            "username": "ACM社长",
+            "name": "ACM社长",
+            "passwordHash": "SoM4gYkNLBMSnqBy2i7epg==:qCQRToc2HQ/wp1Vd0jHPQjts3H16z+bRyCxs5ttLT2k=",
+            "role": "CLUB_STAFF",
+            "clubId": "acm"
+        },
+        {
+            "id": "6f7d8e80-e600-422c-9533-71c24835474d",
+            "username": "舞蹈社社长",
+            "name": "舞蹈社社长",
+            "passwordHash": "5k3TJZAWVfFLaCTnrrtjBQ==:Y+Tj91U2xQuNF0fmLCn+qVlp/88hI335NGhlKERoTxA=",
+            "role": "CLUB_STAFF",
+            "clubId": "1803535e-3f68-4b07-8060-1c8687bb0af4"
+        },
+        {
+            "id": "447ffb4b-ac5a-4290-b554-9ba91a5866e2",
+            "username": "sophia",
+            "name": "sophia",
+            "passwordHash": "e04VcItsNw9cBZodZ8u7hA==:86D0l4mfPhSbGhLEwpy4AY8Dfz/zI95uFEQBlrxZqGU=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student01",
+            "username": "club1",
+            "name": "漫画协会社长",
+            "passwordHash": "xHGb0j8KrcWLW1xc/ujx+A==:wVXShILCJnYRCmvY5QTNCGVQisfFd8Jk8+WSErPpHeI=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-01"
+        },
+        {
+            "id": "leeds-demo-2026-u-student02",
+            "username": "student1",
+            "name": "学生1",
+            "passwordHash": "D16aNgaaCr/k9A9M75QKbg==:UE4vSGgAJ3LC764il6BZdBo8pOCRffjot5ROaSb5UEI=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student03",
+            "username": "student2",
+            "name": "学生2",
+            "passwordHash": "bel3hGDUv6JwR1m0AxgDnQ==:H/ITumSlPOnUem/FXjjx0XKEkWIzkxl8lEi3dN/6aWg=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student04",
+            "username": "student3",
+            "name": "学生3",
+            "passwordHash": "n8StGICgXr/ZY2IOt8WWiA==:XQ0lRo8D/8N9wh7iW1P4+AIyVOrCwXxzg98DwrkLoNo=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student05",
+            "username": "student4",
+            "name": "学生4",
+            "passwordHash": "aV6ux1UcnsZaL/+ziOz7DQ==:uDcOQihZoAQ9fPfI9xhy2OZEq16lT4bAJ/UJDBOf1lQ=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student06",
+            "username": "student5",
+            "name": "学生5",
+            "passwordHash": "h+Wy1Iy7dktTDcpimgdVDg==:pYa4hqyyz4hyBtiZRBwVxbNXb0nbdOjqKfNzmUu0SeQ=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student07",
+            "username": "student6",
+            "name": "学生6",
+            "passwordHash": "W3yLM92FBrq2Uyh2jC2LpQ==:cmDZFEwyCnQPHsjAuMvDZU1UxqmTn3Fbt0+aJdHOibY=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student08",
+            "username": "student7",
+            "name": "学生7",
+            "passwordHash": "uNXo9qyIq4YEYs4ugx1SBw==:J0LYKuokeEVLbkRkhnSmGxwMKKacocM1zWyD9Hzaitw=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student09",
+            "username": "student8",
+            "name": "学生8",
+            "passwordHash": "G+KX/GX/QDGg0CVr7+A4UQ==:MwHd5WN9lW4Vi1j30RTpIKePtGhVpW1aIa38aeOneZg=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student10",
+            "username": "student9",
+            "name": "学生9",
+            "passwordHash": "mygk/aYFjeqcPteyedBzgg==:X9qOYCjXHLcxNdUSqlPcg3djL7IoGvhDytFQy14+ztc=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student11",
+            "username": "student10",
+            "name": "学生10",
+            "passwordHash": "pt0xv/MPA/w3/mpG6m/nqg==:QEv4UAIuYca+pDVP/IvZaseASreT60qmGBABZQEl9so=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student12",
+            "username": "student11",
+            "name": "学生11",
+            "passwordHash": "pYWET+HztdKfQeRtVQV84g==:HvxX7n0F/kSFqiyyelICB8/2M7L7Q3leMgnliJug3dE=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student13",
+            "username": "student12",
+            "name": "学生12",
+            "passwordHash": "63mh7q7dx5Hw5L0v/+VCqQ==:ZburSt5WCPU1hOjMtCTLeIlLaKdopH2OfYeMn36Nqqk=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student14",
+            "username": "student13",
+            "name": "学生13",
+            "passwordHash": "Y/Z2e+bmchEdWID3gwyTQg==:2un9imyzzDL+vukG5Mz0kEUwoL6HNXa6y8D6m7S1flo=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student15",
+            "username": "student14",
+            "name": "学生14",
+            "passwordHash": "+KK6KxAJYOD8oqjE4SV/MQ==:D+VoI0Bsh+4aL7VZeCWJhVHGQG/SNTpM8spJIrpDnsI=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student16",
+            "username": "student15",
+            "name": "学生15",
+            "passwordHash": "C0gTAg99DZWos1vutVwT5w==:3kgBVqxgp3bonayUSW5bbsAyAMaX00qLJwo4IRe3sQ4=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student17",
+            "username": "student16",
+            "name": "学生16",
+            "passwordHash": "UG+WuS4B5mlySVQIGEaQTQ==:VLNVfmbXzBhKTaXg6M1pniKCcDCKMq9ZF2jyDxMW/9E=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student18",
+            "username": "student17",
+            "name": "学生17",
+            "passwordHash": "I1urn7SWocQ1m1MgGuZI+w==:3QByhaH/hklwjh3WyplPKDMIsl89QmCJ3FrvN9hu+2o=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student19",
+            "username": "student18",
+            "name": "学生18",
+            "passwordHash": "xrchHMI+q3m0t9IPsOhPOA==:r7f8evNtmYRf+9EGDVj1b+kMA5op+tMOnQynIPA4R7k=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student20",
+            "username": "student19",
+            "name": "学生19",
+            "passwordHash": "JsW6VlvJXUfi87EuIbpuiA==:qHMFPlbQrHDe+wDNg/A+HhB3aZ88WnzPy3ZaLjBM4/M=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student21",
+            "username": "student20",
+            "name": "学生20",
+            "passwordHash": "xTH0ObseovU88nsAZhTGVw==:GU0YRBvHK1b6+YScvuhFiGC4s4lVu/TpYIaoskYPK2M=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student22",
+            "username": "student21",
+            "name": "学生21",
+            "passwordHash": "BA7KqcY6UWHzQ44BkPO96w==:MAr3npvw9FHsozwq7Gy/lle4qmJqajkWCKEZQ8XvKYY=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student23",
+            "username": "student22",
+            "name": "学生22",
+            "passwordHash": "xCeMRRC90SJpa0FGbyczIQ==:oHVo60+3QK1q66HKKM3XMOga5GBXC0nZEB8n6lP3yyA=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student24",
+            "username": "student23",
+            "name": "学生23",
+            "passwordHash": "lk5zooRwZBF5pY7Zs2f/Bw==:MQZ/taQBDAgkTOi7KF8S1o6+rNRR+M2iXKaOYtnFdKo=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student25",
+            "username": "student24",
+            "name": "学生24",
+            "passwordHash": "ck8aR4KzbSOO7FDFawHEIA==:DNqjWFrZn976j2miOhcxoU4CGvQPsyDpcm03LoUoNzo=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student26",
+            "username": "student25",
+            "name": "学生25",
+            "passwordHash": "L/PXLoqo63nDRvKAJ/HLtQ==:G4my4SAq2wVpvBNR1FvRoC95Z8ejJPOelNBpPMVfyOE=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student27",
+            "username": "student26",
+            "name": "学生26",
+            "passwordHash": "w5P/DUqaZKE39e3O5Ndhnw==:5Ojjnka9kgU9bsMi2nM+YOU6ABSgP15gHvSBwQ4SbHw=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student28",
+            "username": "student27",
+            "name": "学生27",
+            "passwordHash": "GGEJVwdKghzsYfxIiTGzww==:7g/qsSaYo1xPf1CD2q1s9UIU47OYnvfu3w3BTXjWSQM=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student29",
+            "username": "student28",
+            "name": "学生28",
+            "passwordHash": "JAnglvcqpn7Z0jocX3DOYA==:QT/93bUZo5MHEuzdsVET9mUdx0yYdiyKteMf9/kyCRk=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student30",
+            "username": "student29",
+            "name": "学生29",
+            "passwordHash": "LDe0YhWnEoncqNC7c87AkQ==:vq1RFhuprXnuLpxv2qTQ4HQoHKIUTLqwScjV5gIAh8Q=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student31",
+            "username": "student30",
+            "name": "学生30",
+            "passwordHash": "1atdNSVHuC1YdH9aPrVgVA==:uLJ+AtO74FMvYRt01Ot5DvozGrxBRVQhFsYSkwaK3rc=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student32",
+            "username": "student31",
+            "name": "学生31",
+            "passwordHash": "I5ZT+SfgjgA2l6mqxXE6BA==:7/N9QifLEAsJEXiUYepNLR0CHQhcqU6JU2skg5uM2J0=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student33",
+            "username": "student32",
+            "name": "学生32",
+            "passwordHash": "vmRWE/Y8CO4MRsneeMiAuA==:4XCvIEtpQ2dLHDe6nXH7o9GulHIrpGy5cWM/exdP6so=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student34",
+            "username": "student33",
+            "name": "学生33",
+            "passwordHash": "J28G8tRscxDg6n9soizW5g==:3S6gAupIGOqv+55t6gHjjnwcTs30s/TD3zV7ZMBsUws=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student35",
+            "username": "student34",
+            "name": "学生34",
+            "passwordHash": "MARgpOBEpv74y81muADWDg==:gbQB72ywE1WBdknJ++20scuKLIFkqcuAYed9XRUIzSs=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student36",
+            "username": "student35",
+            "name": "学生35",
+            "passwordHash": "IJkFeK38+7pHVFouw/QOhg==:iH8zdmOzUeKXQ8I8IWsoLZf4go9wdlspxy2/jAylkNs=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student37",
+            "username": "student36",
+            "name": "学生36",
+            "passwordHash": "PYg8eCFvR4sB+5hPDzjYJA==:qNBPGiKABmK4rbafNOoInRf/mKfHpviW5d/OPsUkQ+U=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student38",
+            "username": "student37",
+            "name": "学生37",
+            "passwordHash": "+4aCmXdOCd9ea1dW17b3Qg==:7y5lxMEyQ4EPuQD9V096/yQRoiSiyxLSTluznGb37TQ=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student39",
+            "username": "student38",
+            "name": "学生38",
+            "passwordHash": "q1MCW/rgT5xoFJtEUi+GZw==:CqGpyQpyPfLlrhGoBi+07j13PfuouOsDbshICVleDcA=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-student40",
+            "username": "student39",
+            "name": "学生39",
+            "passwordHash": "WpvnBXx1EjZBEWiL58moMQ==:e1ZQSyaQiCvuKnSlCddljySqCfayLsgw689QFjX0wMs=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-formerholder01",
+            "username": "student40",
+            "name": "学生40",
+            "passwordHash": "E1A6YXBLeA3SBZ2FlF1KaA==:WXg8hhHfz5jmAthQ/uZLERPWJfFgwbttoUiSDOKnORk=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder02",
+            "username": "club2",
+            "name": "陶艺社社长",
+            "passwordHash": "AoxKEQxaRatsp9zq/fNoxA==:ssGT52qsvm+9MPR139UffhwXiEC0efYhWfJobDGN6vg=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-02"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder03",
+            "username": "club3",
+            "name": "摄影协会社长",
+            "passwordHash": "DIbIjL+T4CTypeKekFHi0A==:Ez+Snf2hR5BqjX+Nmynuuch8ggia5NPAmRfQeGvPiEg=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-03"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder04",
+            "username": "club4",
+            "name": "汉服社社长",
+            "passwordHash": "bai4M4HcZqqT8JfTW190PA==:bk15lx5zAzyRF1BdyJIV0RR5l5TExmAzpMQ1qwLR73A=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-04"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder05",
+            "username": "club5",
+            "name": "茶文化协会社长",
+            "passwordHash": "RKvGvOr4QE/3afUVOAtSnQ==:VGvTgmtWYfvEy0gsw9INaPzG1ClTwaNkQcCJ2Ycwhyg=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-05"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder06",
+            "username": "club6",
+            "name": "ACM协会社长",
+            "passwordHash": "7pP3Am/GNt1yNj1txsKeLA==:MQbuD6Wo7zcEnwWmZ0A+z/RzRpWLGfF5XjAqf2CLUO0=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-06"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder07",
+            "username": "club7",
+            "name": "篮球协会社长",
+            "passwordHash": "acW5EoPB0GuWDngbpMOOjA==:bQvgVzFTqobVoqrTdTgNEf2OYKb3XWrzyWhRSxg7SbE=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-07"
+        },
+        {
+            "id": "leeds-demo-2026-u-holder08",
+            "username": "club8",
+            "name": "乒乓球协会社长",
+            "passwordHash": "dYmzOiUBY8eUO9c0QM/Vwg==:sST0Ru83dNw5Am0obseFmYVqPrtiMpWerZCEL2iwqIo=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-08"
+        },
+        {
+            "id": "leeds-demo-2026-u-teacher01",
+            "username": "teacher1",
+            "name": "教师1",
+            "passwordHash": "/Z3xI+EmaO3+ACiVOUFhSA==:xQaqfN1jymERQr+pSlRFJtlyC+W8VXjFucNcvWewPQA=",
+            "role": "TEACHER"
+        },
+        {
+            "id": "leeds-demo-2026-u-teacher02",
+            "username": "teacher2",
+            "name": "教师2",
+            "passwordHash": "IEOaCwUTX4OXb9PpQF7M2w==:oqGRhI42S5N84hwq0XOFWL7lOSjpHO3QtrWJJX2mlsI=",
+            "role": "TEACHER"
+        },
+        {
+            "id": "leeds-demo-2026-u-teacher03",
+            "username": "teacher3",
+            "name": "教师3",
+            "passwordHash": "HNPTu4gQVF+H8vkQyWlxnA==:Gl7I0K7D07Iq/e/K8f/UoRkZa5/v2Qk5E+nkAZBK7xk=",
+            "role": "TEACHER"
+        },
+        {
+            "id": "leeds-demo-2026-u-admin01",
+            "username": "admin1",
+            "name": "管理员1",
+            "passwordHash": "0mfxr7Udd5ulBbWRl50GBA==:9J4q6pQw4aVmolcZ7FRfcfdqa7fxCK8f5DhbyG33214=",
+            "role": "ADMIN"
+        },
+        {
+            "id": "leeds-demo-2026-u-admin02",
+            "username": "admin2",
+            "name": "管理员2",
+            "passwordHash": "1Ayk12HeRF/v7/6fd7k6MA==:aHKYVf6ZogMPqWw2W0ZqqLYTo6kE9Mha16dvSewL9Q0=",
+            "role": "ADMIN"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra41",
+            "username": "student41",
+            "name": "学生41",
+            "passwordHash": "eRchKgH68jKzj9w+GckHxA==:K23rSFAflVJSC+wvK3gSRtDx2bA2Pid9o1ZqnoFMfME=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra42",
+            "username": "student42",
+            "name": "学生42",
+            "passwordHash": "Onn1XtkS7SSSMO6lkrlTog==:G1X5VKFmjS88k6d7Ypt6ljD6+3WEAPnuTAt+KKwYIS4=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra43",
+            "username": "student43",
+            "name": "学生43",
+            "passwordHash": "gDYqD/uNPF+SOxNqVWFNQg==:tACcaxGsC4peB2rYz4iQNBa9T6/+sdZvAUTd4u4Eej8=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra44",
+            "username": "student44",
+            "name": "学生44",
+            "passwordHash": "UCReeVzYx3hoBGdSusxByg==:Rf2gnp/2uLCmb0yLjmPLq+IHDsnMGTqiH2QOX+sEDeY=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra45",
+            "username": "student45",
+            "name": "学生45",
+            "passwordHash": "YGfN1dxvvoOKDIN4O17iuA==:rcpPoK9CLW8Ax6epylvrIa5lgowbf9usK0f6kqt3MZ8=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra46",
+            "username": "student46",
+            "name": "学生46",
+            "passwordHash": "QaQpcEH7KvUVAMdG+8DdAw==:c+HRE2GLIHAGSrDqIgYBFdVzxPkFsLZzKPrfPs0EN+0=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-extra47",
+            "username": "student47",
+            "name": "学生47",
+            "passwordHash": "eMbmf2sDCWrXNtsj+LWIlg==:X1J0KMks6s1aYrQHsKrnA3Wjryly7j6jqTPR9nMTXjA=",
+            "role": "STUDENT"
+        },
+        {
+            "id": "leeds-demo-2026-u-leeds-teacher4",
+            "username": "teacher4",
+            "name": "教师4",
+            "passwordHash": "DapBt1R82otX0fd9i3xKvA==:+9NdUDXW9wP7iJZ7OASQ2L7LTBe4T3dblzVipz3qyY8=",
+            "role": "TEACHER"
+        },
+        {
+            "id": "leeds-demo-2026-u-leeds-teacher5",
+            "username": "teacher5",
+            "name": "教师5",
+            "passwordHash": "jCshygVQYywXJ2qNOt9C/Q==:5oWcpoqCyLOUvlspNiWlMNNO2DbYZOUwyTiu0Q4Hf2o=",
+            "role": "TEACHER"
+        }
+    ],
+    "clubs": [
+        {
+            "id": "guitar",
+            "name": "吉他社"
+        },
+        {
+            "id": "acm",
+            "name": "ACM 协会"
+        },
+        {
+            "id": "basketball",
+            "name": "篮球社"
+        },
+        {
+            "id": "1803535e-3f68-4b07-8060-1c8687bb0af4",
+            "name": "舞蹈社"
+        },
+        {
+            "id": "leeds-demo-2026-c-01",
+            "name": "【演示】漫画协会"
+        },
+        {
+            "id": "leeds-demo-2026-c-02",
+            "name": "【演示】陶艺社"
+        },
+        {
+            "id": "leeds-demo-2026-c-03",
+            "name": "【演示】摄影协会"
+        },
+        {
+            "id": "leeds-demo-2026-c-04",
+            "name": "【演示】汉服社"
+        },
+        {
+            "id": "leeds-demo-2026-c-05",
+            "name": "【演示】茶文化协会"
+        },
+        {
+            "id": "leeds-demo-2026-c-06",
+            "name": "【演示】ACM协会"
+        },
+        {
+            "id": "leeds-demo-2026-c-07",
+            "name": "【演示】篮球协会"
+        },
+        {
+            "id": "leeds-demo-2026-c-08",
+            "name": "【演示】乒乓球协会"
+        }
+    ],
+    "activities": [
+        {
+            "id": "a-guitar",
+            "clubId": "guitar",
+            "creatorId": "u-club",
+            "title": "草坪上的吉他交流会",
+            "description": "带上喜欢的歌曲，和社员一起交流弹奏。欢迎零基础同学参加。",
+            "location": "犀浦校区 · 学生活动中心",
+            "requirements": "本校在读学生，可自带乐器",
+            "capacity": 30,
+            "deadline": "2026-12-01T18:10",
+            "startsAt": "2026-12-05T18:10",
+            "status": "APPROVED",
+            "reviewerId": "u-teacher",
+            "endsAt": "2026-12-06T14:46",
+            "updatedAt": "2026-11-24T14:47:49.969627035",
+            "category": "音乐"
+        },
+        {
+            "id": "6c47477e-6a09-487b-bfd1-99956212e008",
+            "clubId": "guitar",
+            "creatorId": "u-club",
+            "title": "英语角",
+            "description": "积极鼓励学生锻炼英语口语以及应用，本次活动邀请了本校留学生，同时也是一个很好的增长见识的机会\n本次活动开展时间为2026年11月1日下午3点到5点，请大家合理安排时间，欢迎积极报名参加~",
+            "location": "犀浦校区图书馆1号报告厅",
+            "requirements": "本校在读学生",
+            "capacity": 30,
+            "deadline": "2026-10-31T17:00",
+            "startsAt": "2026-11-01T15:00",
+            "status": "CANCELLED",
+            "reviewComment": "不是英语系的社长发布请不要随意发布",
+            "reviewerId": "u-teacher"
+        },
+        {
+            "id": "f13c2b0f-a30f-4278-903d-c56897d9458a",
+            "clubId": "guitar",
+            "creatorId": "u-club",
+            "title": "吉他社团建",
+            "description": "为了促进社团成员们积极融入，于12月1日下午5点40在西部操场进行社团交流活动，大家可以积极参加",
+            "location": "西部操场",
+            "requirements": "社团成员",
+            "capacity": 30,
+            "deadline": "2026-11-28T14:00",
+            "startsAt": "2026-12-01T17:30",
+            "status": "APPROVED",
+            "reviewerId": "u-teacher"
+        },
+        {
+            "id": "6779468a-e4ef-49fb-b664-f3a407860bfd",
+            "clubId": "acm",
+            "creatorId": "30845c1a-4610-4aa8-a422-b7bf16676c52",
+            "title": "ACM新社员欢迎会",
+            "description": "为对于新同学参加本社团欢迎活动，欢迎所有新老社员参加！\n活动地点为学生活动中心图书馆一楼本周五下午3点",
+            "location": "学生活动中心",
+            "requirements": "ACM社团成员",
+            "capacity": 50,
+            "deadline": "2026-11-27T14:30",
+            "startsAt": "2026-11-27T15:00",
+            "endsAt": "2026-11-27T16:30",
+            "updatedAt": "2026-11-24T14:57:59.219040085",
+            "category": "学术"
+        },
+        {
+            "id": "leeds-demo-2026-a-01",
+            "clubId": "leeds-demo-2026-c-01",
+            "creatorId": "leeds-demo-2026-u-student01",
+            "title": "【演示】漫画协会交流活动1",
+            "description": "课程展示用的虚构活动01",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-10T20:43",
+            "startsAt": "2026-12-11T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-11T22:43",
+            "category": "艺术与设计"
+        },
+        {
+            "id": "leeds-demo-2026-a-02",
+            "clubId": "leeds-demo-2026-c-02",
+            "creatorId": "leeds-demo-2026-u-holder02",
+            "title": "【演示】陶艺社交流活动1",
+            "description": "课程展示用的虚构活动02",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-11T20:43",
+            "startsAt": "2026-12-13T20:43",
+            "status": "CANCELLED",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-14T22:43",
+            "updatedAt": "2026-12-02T10:08:38.677478665",
+            "category": "艺术"
+        },
+        {
+            "id": "leeds-demo-2026-a-03",
+            "clubId": "leeds-demo-2026-c-03",
+            "creatorId": "leeds-demo-2026-u-holder03",
+            "title": "【演示】摄影协会交流活动1",
+            "description": "课程展示用的虚构活动03",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-12T20:43",
+            "startsAt": "2026-12-13T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-13T22:43",
+            "category": "摄影与影像"
+        },
+        {
+            "id": "leeds-demo-2026-a-04",
+            "clubId": "leeds-demo-2026-c-04",
+            "creatorId": "leeds-demo-2026-u-holder04",
+            "title": "【演示】汉服社交流活动1",
+            "description": "课程展示用的虚构活动04",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-13T20:43",
+            "startsAt": "2026-12-14T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-14T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-05",
+            "clubId": "leeds-demo-2026-c-05",
+            "creatorId": "leeds-demo-2026-u-holder05",
+            "title": "【演示】茶文化协会交流活动1",
+            "description": "课程展示用的虚构活动05",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-14T20:43",
+            "startsAt": "2026-12-15T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-15T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-06",
+            "clubId": "leeds-demo-2026-c-06",
+            "creatorId": "leeds-demo-2026-u-holder06",
+            "title": "【演示】ACM协会交流活动1",
+            "description": "课程展示用的虚构活动06",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-15T20:43",
+            "startsAt": "2026-12-16T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-16T22:43",
+            "category": "科技与编程"
+        },
+        {
+            "id": "leeds-demo-2026-a-07",
+            "clubId": "leeds-demo-2026-c-07",
+            "creatorId": "leeds-demo-2026-u-holder07",
+            "title": "【演示】篮球协会交流活动1",
+            "description": "课程展示用的虚构活动07",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-16T20:43",
+            "startsAt": "2026-12-17T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-17T22:43",
+            "category": "体育运动"
+        },
+        {
+            "id": "leeds-demo-2026-a-08",
+            "clubId": "leeds-demo-2026-c-08",
+            "creatorId": "leeds-demo-2026-u-holder08",
+            "title": "【演示】乒乓球协会交流活动1",
+            "description": "课程展示用的虚构活动08",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-17T20:43",
+            "startsAt": "2026-12-18T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-18T22:43",
+            "category": "体育运动"
+        },
+        {
+            "id": "leeds-demo-2026-a-09",
+            "clubId": "leeds-demo-2026-c-01",
+            "creatorId": "leeds-demo-2026-u-student01",
+            "title": "【演示】漫画协会交流活动2",
+            "description": "课程展示用的虚构活动09",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-18T20:43",
+            "startsAt": "2026-12-19T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-19T22:43",
+            "category": "艺术与设计"
+        },
+        {
+            "id": "leeds-demo-2026-a-10",
+            "clubId": "leeds-demo-2026-c-02",
+            "creatorId": "leeds-demo-2026-u-holder02",
+            "title": "【演示】陶艺社交流活动2",
+            "description": "课程展示用的虚构活动10",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-19T20:43",
+            "startsAt": "2026-12-20T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-20T22:43",
+            "category": "艺术与设计"
+        },
+        {
+            "id": "leeds-demo-2026-a-11",
+            "clubId": "leeds-demo-2026-c-03",
+            "creatorId": "leeds-demo-2026-u-holder03",
+            "title": "【演示】摄影协会交流活动2",
+            "description": "课程展示用的虚构活动11",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-20T20:43",
+            "startsAt": "2026-12-21T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-21T22:43",
+            "category": "摄影与影像"
+        },
+        {
+            "id": "leeds-demo-2026-a-12",
+            "clubId": "leeds-demo-2026-c-04",
+            "creatorId": "leeds-demo-2026-u-holder04",
+            "title": "【演示】汉服社交流活动2",
+            "description": "课程展示用的虚构活动12",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-21T20:43",
+            "startsAt": "2026-12-22T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-22T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-13",
+            "clubId": "leeds-demo-2026-c-05",
+            "creatorId": "leeds-demo-2026-u-holder05",
+            "title": "【演示】茶文化协会交流活动2",
+            "description": "课程展示用的虚构活动13",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-22T20:43",
+            "startsAt": "2026-12-23T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-23T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-14",
+            "clubId": "leeds-demo-2026-c-06",
+            "creatorId": "leeds-demo-2026-u-holder06",
+            "title": "【演示】ACM协会交流活动2",
+            "description": "课程展示用的虚构活动14",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-23T20:43",
+            "startsAt": "2026-12-24T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-24T22:43",
+            "category": "科技与编程"
+        },
+        {
+            "id": "leeds-demo-2026-a-15",
+            "clubId": "leeds-demo-2026-c-07",
+            "creatorId": "leeds-demo-2026-u-holder07",
+            "title": "【演示】篮球协会交流活动2",
+            "description": "课程展示用的虚构活动15",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-24T20:43",
+            "startsAt": "2026-12-25T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-25T22:43",
+            "category": "体育运动"
+        },
+        {
+            "id": "leeds-demo-2026-a-16",
+            "clubId": "leeds-demo-2026-c-08",
+            "creatorId": "leeds-demo-2026-u-holder08",
+            "title": "【演示】乒乓球协会交流活动2",
+            "description": "课程展示用的虚构活动16",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-25T20:43",
+            "startsAt": "2026-12-26T20:43",
+            "status": "APPROVED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-26T22:43",
+            "category": "体育运动"
+        },
+        {
+            "id": "leeds-demo-2026-a-17",
+            "clubId": "leeds-demo-2026-c-01",
+            "creatorId": "leeds-demo-2026-u-student01",
+            "title": "【演示】漫画协会交流活动3",
+            "description": "课程展示用的虚构活动17",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-26T20:43",
+            "startsAt": "2026-12-27T20:43",
+            "status": "REJECTED",
+            "reviewComment": "请补充活动信息",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-27T22:43",
+            "category": "艺术与设计"
+        },
+        {
+            "id": "leeds-demo-2026-a-18",
+            "clubId": "leeds-demo-2026-c-02",
+            "creatorId": "leeds-demo-2026-u-holder02",
+            "title": "【演示】陶艺社交流活动3",
+            "description": "课程展示用的虚构活动18",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-27T20:43",
+            "startsAt": "2026-12-28T20:43",
+            "status": "REJECTED",
+            "reviewComment": "请补充活动信息",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2026-12-28T22:43",
+            "category": "艺术与设计"
+        },
+        {
+            "id": "leeds-demo-2026-a-19",
+            "clubId": "leeds-demo-2026-c-03",
+            "creatorId": "leeds-demo-2026-u-holder03",
+            "title": "【演示】摄影协会交流活动3",
+            "description": "课程展示用的虚构活动19",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-28T20:43",
+            "startsAt": "2026-12-29T20:43",
+            "status": "REJECTED",
+            "reviewComment": "请补充活动信息",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "endsAt": "2026-12-29T22:43",
+            "category": "摄影与影像"
+        },
+        {
+            "id": "leeds-demo-2026-a-20",
+            "clubId": "leeds-demo-2026-c-04",
+            "creatorId": "leeds-demo-2026-u-holder04",
+            "title": "【演示】汉服社交流活动3",
+            "description": "课程展示用的虚构活动20",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-29T20:43",
+            "startsAt": "2026-12-30T20:43",
+            "status": "REJECTED",
+            "reviewComment": "请补充活动信息",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "endsAt": "2026-12-30T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-21",
+            "clubId": "leeds-demo-2026-c-05",
+            "creatorId": "leeds-demo-2026-u-holder05",
+            "title": "【演示】茶文化协会交流活动3",
+            "description": "课程展示用的虚构活动21",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-30T20:43",
+            "startsAt": "2026-12-31T20:43",
+            "endsAt": "2026-12-31T22:43",
+            "category": "文学与文化"
+        },
+        {
+            "id": "leeds-demo-2026-a-22",
+            "clubId": "leeds-demo-2026-c-06",
+            "creatorId": "leeds-demo-2026-u-holder06",
+            "title": "【演示】ACM协会交流活动3",
+            "description": "课程展示用的虚构活动22",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2026-12-31T20:43",
+            "startsAt": "2027-01-01T20:43",
+            "endsAt": "2027-01-01T22:43",
+            "category": "科技与编程"
+        },
+        {
+            "id": "leeds-demo-2026-a-23",
+            "clubId": "leeds-demo-2026-c-07",
+            "creatorId": "leeds-demo-2026-u-holder07",
+            "title": "【演示】篮球协会交流活动3",
+            "description": "课程展示用的虚构活动23",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2027-01-01T20:43",
+            "startsAt": "2027-01-02T20:43",
+            "endsAt": "2027-01-02T22:43",
+            "category": "体育运动"
+        },
+        {
+            "id": "leeds-demo-2026-a-24",
+            "clubId": "leeds-demo-2026-c-08",
+            "creatorId": "leeds-demo-2026-u-holder08",
+            "title": "【演示】乒乓球协会交流活动3",
+            "description": "课程展示用的虚构活动24",
+            "location": "学生活动中心",
+            "requirements": "本校学生",
+            "capacity": 30,
+            "deadline": "2027-01-02T20:43",
+            "startsAt": "2027-01-03T20:43",
+            "status": "CANCELLED",
+            "reviewComment": "审核通过",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "endsAt": "2027-01-03T22:43",
+            "category": "体育运动"
+        }
+    ],
+    "registrations": [
+        {
+            "id": "ae288c73-7228-460b-8d23-1cf358149aa2",
+            "activityId": "a-guitar",
+            "studentId": "u-student",
+            "createdAt": "2026-10-26T16:09:51.331336827"
+        },
+        {
+            "id": "leeds-demo-2026-reg-01",
+            "activityId": "leeds-demo-2026-a-01",
+            "studentId": "leeds-demo-2026-u-student11",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-02",
+            "activityId": "leeds-demo-2026-a-02",
+            "studentId": "leeds-demo-2026-u-student17",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-03",
+            "activityId": "leeds-demo-2026-a-03",
+            "studentId": "leeds-demo-2026-u-extra47",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-04",
+            "activityId": "leeds-demo-2026-a-04",
+            "studentId": "leeds-demo-2026-u-student16",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-05",
+            "activityId": "leeds-demo-2026-a-05",
+            "studentId": "leeds-demo-2026-u-student14",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-06",
+            "activityId": "leeds-demo-2026-a-06",
+            "studentId": "leeds-demo-2026-u-student12",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-07",
+            "activityId": "leeds-demo-2026-a-07",
+            "studentId": "leeds-demo-2026-u-student06",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-08",
+            "activityId": "leeds-demo-2026-a-08",
+            "studentId": "leeds-demo-2026-u-student07",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-09",
+            "activityId": "leeds-demo-2026-a-09",
+            "studentId": "leeds-demo-2026-u-extra44",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-10",
+            "activityId": "leeds-demo-2026-a-10",
+            "studentId": "leeds-demo-2026-u-student10",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-11",
+            "activityId": "leeds-demo-2026-a-11",
+            "studentId": "leeds-demo-2026-u-student22",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-12",
+            "activityId": "leeds-demo-2026-a-12",
+            "studentId": "leeds-demo-2026-u-student04",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-13",
+            "activityId": "leeds-demo-2026-a-13",
+            "studentId": "leeds-demo-2026-u-student31",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-14",
+            "activityId": "leeds-demo-2026-a-14",
+            "studentId": "leeds-demo-2026-u-student13",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-15",
+            "activityId": "leeds-demo-2026-a-15",
+            "studentId": "leeds-demo-2026-u-student08",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-16",
+            "activityId": "leeds-demo-2026-a-16",
+            "studentId": "leeds-demo-2026-u-student21",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-17",
+            "activityId": "leeds-demo-2026-a-01",
+            "studentId": "leeds-demo-2026-u-student27",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-18",
+            "activityId": "leeds-demo-2026-a-02",
+            "studentId": "leeds-demo-2026-u-formerholder01",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-19",
+            "activityId": "leeds-demo-2026-a-03",
+            "studentId": "leeds-demo-2026-u-student29",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-20",
+            "activityId": "leeds-demo-2026-a-04",
+            "studentId": "leeds-demo-2026-u-student19",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-21",
+            "activityId": "leeds-demo-2026-a-05",
+            "studentId": "leeds-demo-2026-u-student33",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-22",
+            "activityId": "leeds-demo-2026-a-06",
+            "studentId": "leeds-demo-2026-u-student30",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-23",
+            "activityId": "leeds-demo-2026-a-07",
+            "studentId": "leeds-demo-2026-u-student38",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-24",
+            "activityId": "leeds-demo-2026-a-08",
+            "studentId": "leeds-demo-2026-u-extra42",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-25",
+            "activityId": "leeds-demo-2026-a-09",
+            "studentId": "leeds-demo-2026-u-student28",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-26",
+            "activityId": "leeds-demo-2026-a-10",
+            "studentId": "leeds-demo-2026-u-student32",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-27",
+            "activityId": "leeds-demo-2026-a-11",
+            "studentId": "leeds-demo-2026-u-student39",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-28",
+            "activityId": "leeds-demo-2026-a-12",
+            "studentId": "leeds-demo-2026-u-extra43",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-29",
+            "activityId": "leeds-demo-2026-a-13",
+            "studentId": "leeds-demo-2026-u-student40",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-reg-30",
+            "activityId": "leeds-demo-2026-a-14",
+            "studentId": "leeds-demo-2026-u-student05",
+            "createdAt": "2026-11-29T20:43"
+        },
+        {
+            "id": "ec6e5ca5-e824-40cf-a3a2-03144820c3b2",
+            "activityId": "leeds-demo-2026-a-02",
+            "studentId": "leeds-demo-2026-u-student02",
+            "createdAt": "2026-12-02T10:04:17.696305469"
+        }
+    ],
+    "notifications": [
+        {
+            "id": "705728b9-ce8c-40c2-aaca-834349dc1a1f",
+            "userId": "u-club",
+            "text": "活动「吉他社团建」已通过审核",
+            "createdAt": "2026-11-24T14:23:02.363954601"
+        },
+        {
+            "id": "2e169b02-729a-4068-8658-9265cc7734c1",
+            "userId": "30845c1a-4610-4aa8-a422-b7bf16676c52",
+            "text": "活动「ACM新社员欢迎会」已通过审核",
+            "createdAt": "2026-11-24T14:23:08.757664679"
+        },
+        {
+            "id": "6e286f36-b6d6-4880-8862-38c959a7b774",
+            "userId": "6f7d8e80-e600-422c-9533-71c24835474d",
+            "text": "社团申请「舞蹈社」已通过",
+            "createdAt": "2026-11-24T14:26:58.468173214"
+        },
+        {
+            "id": "39f05fed-3cbb-4aae-a7be-c386b458ea9d",
+            "userId": "u-student",
+            "text": "活动「草坪上的吉他交流会」已修改并重新送审：活动时间已修改；报名截止时间已修改；分类：其他 → 音乐",
+            "createdAt": "2026-11-24T14:47:49.971518279"
+        },
+        {
+            "id": "leeds-demo-2026-n-1",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "示例：活动信息已更新",
+            "createdAt": "2026-11-30T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-n-2",
+            "userId": "leeds-demo-2026-u-student03",
+            "text": "示例：活动信息已更新",
+            "createdAt": "2026-11-30T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-n-3",
+            "userId": "leeds-demo-2026-u-student04",
+            "text": "示例：活动信息已更新",
+            "createdAt": "2026-11-30T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-n-4",
+            "userId": "leeds-demo-2026-u-student05",
+            "text": "示例：活动信息已更新",
+            "createdAt": "2026-11-30T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-n-5",
+            "userId": "leeds-demo-2026-u-student06",
+            "text": "示例：活动信息已更新",
+            "createdAt": "2026-11-30T20:43"
+        },
+        {
+            "id": "044bde11-4567-4abe-a42f-4302c98446f2",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "恭喜成功报名「【演示】陶艺社交流活动1」活动，请同学们注意活动地点并合理安排时间。",
+            "createdAt": "2026-12-02T10:04:17.697922365"
+        },
+        {
+            "id": "b1f30688-3945-4cb8-86e5-7d3600aaca57",
+            "userId": "leeds-demo-2026-u-student17",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：结束时间：2026-12-12T22:43 → 2026-12-14T22:43；分类：艺术与设计 → 艺术",
+            "createdAt": "2026-12-02T10:06:34.593191383"
+        },
+        {
+            "id": "6c181ab9-30f3-469f-b080-ff3c0f276a17",
+            "userId": "leeds-demo-2026-u-formerholder01",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：结束时间：2026-12-12T22:43 → 2026-12-14T22:43；分类：艺术与设计 → 艺术",
+            "createdAt": "2026-12-02T10:06:34.593294718"
+        },
+        {
+            "id": "43eb5608-526b-4202-896c-e0eafe82ba24",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：结束时间：2026-12-12T22:43 → 2026-12-14T22:43；分类：艺术与设计 → 艺术",
+            "createdAt": "2026-12-02T10:06:34.593356368"
+        },
+        {
+            "id": "6d981763-de02-4b91-a8b1-dfc7dbdfc9b7",
+            "userId": "leeds-demo-2026-u-student17",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：开始时间：2026-12-12T20:43 → 2026-12-13T20:43",
+            "createdAt": "2026-12-02T10:08:38.678577318"
+        },
+        {
+            "id": "9ecf3f3d-20bb-47f0-bac2-fc37d66f0d1e",
+            "userId": "leeds-demo-2026-u-formerholder01",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：开始时间：2026-12-12T20:43 → 2026-12-13T20:43",
+            "createdAt": "2026-12-02T10:08:38.678672417"
+        },
+        {
+            "id": "174ed27e-66f6-4301-a179-7ff74e141be6",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "活动「【演示】陶艺社交流活动1」已修改并重新送审：开始时间：2026-12-12T20:43 → 2026-12-13T20:43",
+            "createdAt": "2026-12-02T10:08:38.678709429"
+        },
+        {
+            "id": "ce40ab03-37ab-406f-935d-8dafdb2d788c",
+            "userId": "leeds-demo-2026-u-holder02",
+            "text": "活动「【演示】陶艺社交流活动1」已通过审核",
+            "createdAt": "2026-12-02T10:09:22.240445090"
+        },
+        {
+            "id": "e27fcb76-07b6-4787-bb3b-1d0bc871b69c",
+            "userId": "leeds-demo-2026-u-student17",
+            "text": "活动「【演示】陶艺社交流活动1」重新审核已通过",
+            "createdAt": "2026-12-02T10:09:22.241493783"
+        },
+        {
+            "id": "c6f09996-372c-47da-8927-05639c8d8134",
+            "userId": "leeds-demo-2026-u-formerholder01",
+            "text": "活动「【演示】陶艺社交流活动1」重新审核已通过",
+            "createdAt": "2026-12-02T10:09:22.241648937"
+        },
+        {
+            "id": "97a4e35f-e411-446c-9524-1de2b0dac3a1",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "活动「【演示】陶艺社交流活动1」重新审核已通过",
+            "createdAt": "2026-12-02T10:09:22.241705486"
+        },
+        {
+            "id": "6d2fa59d-b730-44a5-ac8e-babd2e8b6b62",
+            "userId": "leeds-demo-2026-u-student17",
+            "text": "活动「【演示】陶艺社交流活动1」已取消",
+            "createdAt": "2026-12-02T10:11:42.968297968"
+        },
+        {
+            "id": "7869d6b1-b3e6-4a3b-8138-aebb999c5337",
+            "userId": "leeds-demo-2026-u-formerholder01",
+            "text": "活动「【演示】陶艺社交流活动1」已取消",
+            "createdAt": "2026-12-02T10:11:42.968356225"
+        },
+        {
+            "id": "c6e9170c-87a0-41e6-be8a-4626183bd904",
+            "userId": "leeds-demo-2026-u-student02",
+            "text": "活动「【演示】陶艺社交流活动1」已取消",
+            "createdAt": "2026-12-02T10:11:42.968387177"
+        },
+        {
+            "id": "56f0bc92-3d05-47e0-a20c-5c6a1029b5a6",
+            "userId": "u-club",
+            "text": "活动「草坪上的吉他交流会」已通过审核",
+            "createdAt": "2026-12-02T10:12:53.001570381"
+        },
+        {
+            "id": "64971a98-e993-4f3b-bee9-b67be5acf02a",
+            "userId": "u-student",
+            "text": "活动「草坪上的吉他交流会」重新审核已通过",
+            "createdAt": "2026-12-02T10:12:53.002373164"
+        }
+    ],
+    "history": [
+        {
+            "id": "854d51af-02f1-4a82-aebc-e1d2d1b4b4b8",
+            "activityId": "a-guitar",
+            "actorId": "u-club",
+            "summary": "活动时间已修改；报名截止时间已修改；分类：其他 → 音乐",
+            "createdAt": "2026-11-24T14:47:49.970859581"
+        },
+        {
+            "id": "1c8e76cb-18f5-40f3-b699-185cabf6a3d4",
+            "activityId": "6779468a-e4ef-49fb-b664-f3a407860bfd",
+            "actorId": "30845c1a-4610-4aa8-a422-b7bf16676c52",
+            "summary": "分类：其他 → 学术",
+            "createdAt": "2026-11-24T14:57:59.219337845"
+        },
+        {
+            "id": "498c58bf-197d-44c0-aae1-bc9d38109753",
+            "activityId": "leeds-demo-2026-a-02",
+            "actorId": "leeds-demo-2026-u-holder02",
+            "summary": "结束时间：2026-12-12T22:43 → 2026-12-14T22:43；分类：艺术与设计 → 艺术",
+            "createdAt": "2026-12-02T10:06:34.592428913"
+        },
+        {
+            "id": "44a48bfd-bbb0-4a98-b324-c0bd3a209310",
+            "activityId": "leeds-demo-2026-a-02",
+            "actorId": "leeds-demo-2026-u-holder02",
+            "summary": "开始时间：2026-12-12T20:43 → 2026-12-13T20:43",
+            "createdAt": "2026-12-02T10:08:38.678491409"
+        },
+        {
+            "id": "46e1d01f-3b8b-4873-afb5-fbdd07827732",
+            "activityId": "leeds-demo-2026-a-02",
+            "actorId": "leeds-demo-2026-u-holder02",
+            "summary": "活动已取消",
+            "createdAt": "2026-12-02T10:11:42.967620233"
+        }
+    ],
+    "clubApplications": [
+        {
+            "id": "7ddb116c-843f-4a23-805d-c1eaed4a5370",
+            "name": "舞蹈社",
+            "description": "为舞蹈爱好者聚集地！欢迎各位成为社团的一员！",
+            "applicantId": "6f7d8e80-e600-422c-9533-71c24835474d",
+            "status": "APPROVED",
+            "createdAt": "2026-11-24T14:26:01.975606556"
+        },
+        {
+            "id": "leeds-demo-2026-ca-01",
+            "name": "【演示】漫画协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-formerholder01",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-02",
+            "name": "【演示】陶艺社",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder02",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-03",
+            "name": "【演示】摄影协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder03",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-04",
+            "name": "【演示】汉服社",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder04",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-05",
+            "name": "【演示】茶文化协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder05",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-06",
+            "name": "【演示】ACM协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder06",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-07",
+            "name": "【演示】篮球协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder07",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-08",
+            "name": "【演示】乒乓球协会",
+            "description": "示例社团申请",
+            "applicantId": "leeds-demo-2026-u-holder08",
+            "status": "APPROVED",
+            "comment": "申请通过",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-extra-1",
+            "name": "【演示】示例申请社团1",
+            "description": "示例：用于展示社团申请状态",
+            "applicantId": "leeds-demo-2026-u-holder02",
+            "status": "REJECTED",
+            "comment": "申请资料不完整",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-extra-2",
+            "name": "【演示】示例申请社团2",
+            "description": "示例：用于展示社团申请状态",
+            "applicantId": "leeds-demo-2026-u-holder03",
+            "status": "REJECTED",
+            "comment": "申请资料不完整",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-extra-3",
+            "name": "【演示】示例申请社团3",
+            "description": "示例：用于展示社团申请状态",
+            "applicantId": "leeds-demo-2026-u-holder04",
+            "createdAt": "2026-11-01T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ca-extra-4",
+            "name": "【演示】示例申请社团4",
+            "description": "示例：用于展示社团申请状态",
+            "applicantId": "leeds-demo-2026-u-holder05",
+            "createdAt": "2026-11-01T20:43"
+        }
+    ],
+    "reminders": [
+        {
+            "registrationId": "leeds-demo-2026-reg-01",
+            "minutesBefore": 1440
+        },
+        {
+            "registrationId": "leeds-demo-2026-reg-02",
+            "minutesBefore": 1440
+        },
+        {
+            "registrationId": "leeds-demo-2026-reg-03",
+            "minutesBefore": 1440
+        },
+        {
+            "registrationId": "leeds-demo-2026-reg-04",
+            "minutesBefore": 1440
+        },
+        {
+            "registrationId": "leeds-demo-2026-reg-05",
+            "minutesBefore": 1440
+        }
+    ],
+    "posts": [
+        {
+            "id": "leeds-demo-2026-post-1",
+            "clubId": "leeds-demo-2026-c-01",
+            "creatorId": "leeds-demo-2026-u-student01",
+            "title": "【演示】示例社团公告1",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43",
+            "status": "APPROVED"
+        },
+        {
+            "id": "leeds-demo-2026-post-2",
+            "clubId": "leeds-demo-2026-c-02",
+            "creatorId": "leeds-demo-2026-u-holder02",
+            "title": "【演示】示例社团公告2",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43",
+            "status": "APPROVED"
+        },
+        {
+            "id": "leeds-demo-2026-post-3",
+            "clubId": "leeds-demo-2026-c-03",
+            "creatorId": "leeds-demo-2026-u-holder03",
+            "title": "【演示】示例社团公告3",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43",
+            "status": "APPROVED"
+        },
+        {
+            "id": "leeds-demo-2026-post-4",
+            "clubId": "leeds-demo-2026-c-04",
+            "creatorId": "leeds-demo-2026-u-holder04",
+            "title": "【演示】示例社团公告4",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43",
+            "status": "APPROVED"
+        },
+        {
+            "id": "leeds-demo-2026-post-5",
+            "clubId": "leeds-demo-2026-c-05",
+            "creatorId": "leeds-demo-2026-u-holder05",
+            "title": "【演示】示例社团公告5",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-post-6",
+            "clubId": "leeds-demo-2026-c-06",
+            "creatorId": "leeds-demo-2026-u-holder06",
+            "title": "【演示】示例社团公告6",
+            "content": "虚构的公告内容",
+            "createdAt": "2026-11-26T20:43",
+            "status": "REJECTED"
+        }
+    ],
+    "reviews": [
+        {
+            "id": "51976846-7515-4385-a245-b170923ac9e1",
+            "kind": "活动",
+            "targetId": "f13c2b0f-a30f-4278-903d-c56897d9458a",
+            "targetTitle": "吉他社团建",
+            "clubId": "guitar",
+            "reviewerId": "u-teacher",
+            "reviewerName": "审核老师",
+            "approved": true,
+            "comment": "",
+            "reviewedAt": "2026-11-24T14:23:02.362780016"
+        },
+        {
+            "id": "16f2a242-86e5-46ed-a253-07cd5f93b7f6",
+            "kind": "活动",
+            "targetId": "6779468a-e4ef-49fb-b664-f3a407860bfd",
+            "targetTitle": "ACM新社员欢迎会",
+            "clubId": "acm",
+            "reviewerId": "u-teacher",
+            "reviewerName": "审核老师",
+            "approved": true,
+            "comment": "",
+            "reviewedAt": "2026-11-24T14:23:08.757519785"
+        },
+        {
+            "id": "add6b08e-b80b-4229-8e73-814cace7d2db",
+            "kind": "社团",
+            "targetId": "7ddb116c-843f-4a23-805d-c1eaed4a5370",
+            "targetTitle": "舞蹈社",
+            "clubId": "1803535e-3f68-4b07-8060-1c8687bb0af4",
+            "reviewerId": "u-teacher",
+            "reviewerName": "审核老师",
+            "approved": true,
+            "comment": "",
+            "reviewedAt": "2026-11-24T14:26:58.467118894"
+        },
+        {
+            "id": "leeds-demo-2026-ar-01",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-01",
+            "targetTitle": "【演示】漫画协会交流活动1",
+            "clubId": "leeds-demo-2026-c-01",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-02",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-02",
+            "targetTitle": "【演示】陶艺社交流活动1",
+            "clubId": "leeds-demo-2026-c-02",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-03",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-03",
+            "targetTitle": "【演示】摄影协会交流活动1",
+            "clubId": "leeds-demo-2026-c-03",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-04",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-04",
+            "targetTitle": "【演示】汉服社交流活动1",
+            "clubId": "leeds-demo-2026-c-04",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-05",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-05",
+            "targetTitle": "【演示】茶文化协会交流活动1",
+            "clubId": "leeds-demo-2026-c-05",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-06",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-06",
+            "targetTitle": "【演示】ACM协会交流活动1",
+            "clubId": "leeds-demo-2026-c-06",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-07",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-07",
+            "targetTitle": "【演示】篮球协会交流活动1",
+            "clubId": "leeds-demo-2026-c-07",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-08",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-08",
+            "targetTitle": "【演示】乒乓球协会交流活动1",
+            "clubId": "leeds-demo-2026-c-08",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-09",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-09",
+            "targetTitle": "【演示】漫画协会交流活动2",
+            "clubId": "leeds-demo-2026-c-01",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-10",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-10",
+            "targetTitle": "【演示】陶艺社交流活动2",
+            "clubId": "leeds-demo-2026-c-02",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-11",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-11",
+            "targetTitle": "【演示】摄影协会交流活动2",
+            "clubId": "leeds-demo-2026-c-03",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-12",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-12",
+            "targetTitle": "【演示】汉服社交流活动2",
+            "clubId": "leeds-demo-2026-c-04",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-13",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-13",
+            "targetTitle": "【演示】茶文化协会交流活动2",
+            "clubId": "leeds-demo-2026-c-05",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-14",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-14",
+            "targetTitle": "【演示】ACM协会交流活动2",
+            "clubId": "leeds-demo-2026-c-06",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-15",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-15",
+            "targetTitle": "【演示】篮球协会交流活动2",
+            "clubId": "leeds-demo-2026-c-07",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-16",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-16",
+            "targetTitle": "【演示】乒乓球协会交流活动2",
+            "clubId": "leeds-demo-2026-c-08",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-17",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-17",
+            "targetTitle": "【演示】漫画协会交流活动3",
+            "clubId": "leeds-demo-2026-c-01",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": false,
+            "comment": "请补充活动信息",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-18",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-18",
+            "targetTitle": "【演示】陶艺社交流活动3",
+            "clubId": "leeds-demo-2026-c-02",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": false,
+            "comment": "请补充活动信息",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-19",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-19",
+            "targetTitle": "【演示】摄影协会交流活动3",
+            "clubId": "leeds-demo-2026-c-03",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": false,
+            "comment": "请补充活动信息",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-20",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-20",
+            "targetTitle": "【演示】汉服社交流活动3",
+            "clubId": "leeds-demo-2026-c-04",
+            "reviewerId": "leeds-demo-2026-u-teacher02",
+            "reviewerName": "教师2",
+            "approved": false,
+            "comment": "请补充活动信息",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-ar-24",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-24",
+            "targetTitle": "【演示】乒乓球协会交流活动3",
+            "clubId": "leeds-demo-2026-c-08",
+            "reviewerId": "leeds-demo-2026-u-teacher03",
+            "reviewerName": "教师3",
+            "approved": true,
+            "comment": "审核通过",
+            "reviewedAt": "2026-11-26T20:43"
+        },
+        {
+            "id": "5f152c49-c6de-4c19-bd82-ee3870d01805",
+            "kind": "活动",
+            "targetId": "leeds-demo-2026-a-02",
+            "targetTitle": "【演示】陶艺社交流活动1",
+            "clubId": "leeds-demo-2026-c-02",
+            "reviewerId": "leeds-demo-2026-u-teacher01",
+            "reviewerName": "教师1",
+            "approved": true,
+            "comment": "",
+            "reviewedAt": "2026-12-02T10:09:22.237471472"
+        },
+        {
+            "id": "f365d6de-6a6c-410d-b5bf-58d41418abdb",
+            "kind": "活动",
+            "targetId": "a-guitar",
+            "targetTitle": "草坪上的吉他交流会",
+            "clubId": "guitar",
+            "reviewerId": "u-teacher",
+            "reviewerName": "审核老师",
+            "approved": true,
+            "comment": "",
+            "reviewedAt": "2026-12-02T10:12:53.001436952"
+        }
+    ],
+    "accountApplications": [
+        {
+            "id": "9eab3f0d-275c-4434-b972-8cd2e6c95fa9",
+            "nickname": "ACM社长",
+            "passwordHash": "SoM4gYkNLBMSnqBy2i7epg==:qCQRToc2HQ/wp1Vd0jHPQjts3H16z+bRyCxs5ttLT2k=",
+            "role": "CLUB_STAFF",
+            "clubId": "acm",
+            "createdAt": "2026-11-24T14:13:26.501547399",
+            "status": "APPROVED",
+            "reviewerId": "u-admin",
+            "reviewedAt": "2026-11-24T14:14:02.510680598"
+        },
+        {
+            "id": "4d74563c-b8bf-4fee-9cb5-a4c7e347d35d",
+            "nickname": "舞蹈社社长",
+            "passwordHash": "5k3TJZAWVfFLaCTnrrtjBQ==:Y+Tj91U2xQuNF0fmLCn+qVlp/88hI335NGhlKERoTxA=",
+            "role": "CLUB_STAFF",
+            "clubId": "guitar",
+            "createdAt": "2026-11-24T14:24:03.488415282",
+            "status": "APPROVED",
+            "reviewerId": "u-admin",
+            "reviewedAt": "2026-11-24T14:24:40.436309341"
+        },
+        {
+            "id": "19ff158a-e78e-4bd3-8676-2fa70ad27889",
+            "nickname": "舞蹈社负责人",
+            "passwordHash": "gybHXXRebSeX7M8zdVUfBA==:ITUnAWQ2GcQrz7vZ/EK3oyLorJq3SWGRT+8YokVNNgI=",
+            "role": "CLUB_STAFF",
+            "clubId": "1803535e-3f68-4b07-8060-1c8687bb0af4",
+            "createdAt": "2026-11-24T14:53:38.979070132",
+            "status": "REJECTED",
+            "reviewerId": "u-admin",
+            "reviewComment": "已经有负责人了",
+            "reviewedAt": "2026-11-24T14:57:59.308071742"
+        },
+        {
+            "id": "leeds-demo-2026-aa-a01",
+            "nickname": "管理员2",
+            "passwordHash": "sw3ayASB3GR9PDb0ubhsZQ==:+c6nt5M3H1/UHHwKPBo1lT4xIdOOtgn/F5lxC8b/Hrw=",
+            "role": "ADMIN",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "示例审核",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra41",
+            "nickname": "学生41",
+            "passwordHash": "Mhjcr4ToPAeodTc+Lw+UEA==:ux9A23tss+Wwetdy9d8GEb4sKYC365yXUyRvWVuR9M8=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra42",
+            "nickname": "学生42",
+            "passwordHash": "q2OiWa/T5infHDdVUzF1qA==:XqUGTnVRdkQmZ+8x/SbUH6C4no16v2AGwpJ7M79Kqvs=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra43",
+            "nickname": "学生43",
+            "passwordHash": "4TL8vcRYrWKiGzikPaTPlQ==:Qf7S8CiThRqUt0cwHLmsEXW+5UmqwUuAiVJnpHeKKq4=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra44",
+            "nickname": "学生44",
+            "passwordHash": "qrJh2PLXVFeSiqmCa5WmCg==:fryrIozknaIj/zZ6F+sWUDv+VAGBy+8wTtjiIT/yrII=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra45",
+            "nickname": "学生45",
+            "passwordHash": "60AjlrUSOEGuAYdA7yRKYg==:Wi6c6D7A9sWoMEX7WxYi02SGmKQ0X7eqpxAF9ulOIfY=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra46",
+            "nickname": "学生46",
+            "passwordHash": "i5XRBOWhhwrnx7zhF+bjIA==:ymJkxtD3lM7GZWSRYR0Z0vWSH+D8zgDTMKE5szlLB9c=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-extra47",
+            "nickname": "学生47",
+            "passwordHash": "ro528Hi4RGr+5iXSnck6bA==:WD1VFp+Bwf6PEjIYluwtumd34NW8DmS+ol6kNyNZFzo=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "演示：学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h01",
+            "nickname": "学生40",
+            "passwordHash": "3GRxaiGi1RYJyKCQ5+lgWw==:Z4rqoUcA4+hEa2aiSCq/p7vkhjgOUxYhfJ4uNIzAmqs=",
+            "role": "CLUB_STAFF",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h02",
+            "nickname": "陶艺社社长",
+            "passwordHash": "ZGIyO0FAi229XQfuXEKXTA==:yQu01eoeHNI5lTYKrzyceZ6bhZaK+xU3Vhb1DjdPeVE=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-02",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h03",
+            "nickname": "摄影协会社长",
+            "passwordHash": "F/ZTgr4DpRO9egGRnSvecQ==:wgMsigh94LRmuTyrxTTd1tjPvQvpj247g4JwS1+Xj4o=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-03",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h04",
+            "nickname": "汉服社社长",
+            "passwordHash": "OUhOm/yDXAJo+YiL0CoSAw==:SqRw0GJdCojlWpXR0P878+vTloGg2vPCDOo90MR781E=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-04",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h05",
+            "nickname": "茶文化协会社长",
+            "passwordHash": "MiwIRsUD8BriFU24MGco/Q==:bBD4txddmuoXN4npPzAwm9W844NCc7sjserd57VZpN0=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-05",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h06",
+            "nickname": "ACM协会社长",
+            "passwordHash": "xJxiC8O2SAE/NfZ3yP8NNQ==:lTJ6qr92w5Lj1XM0fLVcqCVlEQ2l4JzDaFEceqGbQwk=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-06",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h07",
+            "nickname": "篮球协会社长",
+            "passwordHash": "iOjmUs93tnyP7Je32T+dqQ==:aiwzWRVifhsr4FGYat4rtqIaP7EtNMcEXRB2aHvi3J8=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-07",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-h08",
+            "nickname": "乒乓球协会社长",
+            "passwordHash": "3NyjORf4QNXqKEHymFnMcw==:YzISIWAOnEUzekgqCANEbViDsKIj6S+RNJ03bPb84Y0=",
+            "role": "CLUB_STAFF",
+            "clubId": "leeds-demo-2026-c-08",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-leeds-teacher4",
+            "nickname": "教师4",
+            "passwordHash": "DapBt1R82otX0fd9i3xKvA==:+9NdUDXW9wP7iJZ7OASQ2L7LTBe4T3dblzVipz3qyY8=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "演示审核通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-leeds-teacher5",
+            "nickname": "教师5",
+            "passwordHash": "jCshygVQYywXJ2qNOt9C/Q==:5oWcpoqCyLOUvlspNiWlMNNO2DbYZOUwyTiu0Q4Hf2o=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "演示审核通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-p-admin",
+            "nickname": "pending_admin",
+            "passwordHash": "bd0uYzajnBIFCeohgb18+w==:EcxkWjMhxZ0KPckg7DiBHZcd7hxwQdtGi12Z/YlwiZ0=",
+            "role": "ADMIN",
+            "createdAt": "2026-10-27T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-p-holder",
+            "nickname": "pending_holder",
+            "passwordHash": "vxMZ1JxWB8DHEd8DmyQfFw==:9pjXL8I6PzlLCRTDY4PfuQHXCZoUjpGhNpj4FNFfeqA=",
+            "role": "CLUB_STAFF",
+            "createdAt": "2026-10-27T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-p-teacher",
+            "nickname": "pending_teacher",
+            "passwordHash": "D+ZUiOZ2zJaNJB2FOj9DSw==:7zfmaqa8DXSkSLGp2osIk/JxeTW29BHdsHct9GXXXwA=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-r-admin",
+            "nickname": "rejected_admin",
+            "passwordHash": "R6sJnpjHNIIcApAtm+PYAA==:FsR6J0qwWAgD0NV6jaYTgYVTlHvtuyLwspC0bVG6LV8=",
+            "role": "ADMIN",
+            "createdAt": "2026-10-27T20:43",
+            "status": "REJECTED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "示例：身份材料不完整",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-r-holder",
+            "nickname": "rejected_holder",
+            "passwordHash": "7Qoxsn33YTLCFAGGPIohww==:K2iRMU0Nvx4p/R7UoDVqsdwnBueCbOmYMEddwr1qqRk=",
+            "role": "CLUB_STAFF",
+            "createdAt": "2026-10-27T20:43",
+            "status": "REJECTED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "示例：身份材料不完整",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-r-teacher",
+            "nickname": "rejected_teacher",
+            "passwordHash": "h2VfDCRS5rsCMr1uw6vr0Q==:90zyNEaNLqsFNr7j8tjEwJX+oPM6JF+tweLKst6//cg=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "REJECTED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "示例：身份材料不完整",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s01",
+            "nickname": "漫画协会社长",
+            "passwordHash": "3aO0FLG62c4bBnjxkMjrOg==:b9htnFOiKSbyVO//I8R3RUfOZy2sRlaEoUNDCotAjgY=",
+            "role": "STUDENT",
+            "clubId": "leeds-demo-2026-c-01",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s02",
+            "nickname": "学生1",
+            "passwordHash": "Rk/sp4HbFOZbESCdhEDabA==:6519XVtSrpxHHADOEIeGTjL5VaH80d0WdzeQ2lTM+P4=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s03",
+            "nickname": "学生2",
+            "passwordHash": "pCK2eMOseZksN5bBDESiNg==:+pyi+m0nwSyDemgpSsNd8700Z54DPGCm1VJUlSnx2m8=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s04",
+            "nickname": "学生3",
+            "passwordHash": "pRB88VL9bc5rjf/+A+LOUw==:5rQg2LWTkzli36gIVV8TL6QjYL/DwwN2T1R0v0+0s2w=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s05",
+            "nickname": "学生4",
+            "passwordHash": "ubSIRqyr8NQB/FKN37wchA==:SEG37ics2B1VAVGajY9ae2THFEdD/xwr8Hy+jum6Lk0=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s06",
+            "nickname": "学生5",
+            "passwordHash": "tJ4HuFr5sa++sC4nSdJ3FA==:2IyQH73F2qY+xe74svGrJF4fMUiTYz1dbkudVyTLM1s=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s07",
+            "nickname": "学生6",
+            "passwordHash": "1Ay5uklOK4IZc31ZdO0GvA==:cruMwoBm7PjT2FBdcXBTOidK20eIAYGOjQmqDugr2vY=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s08",
+            "nickname": "学生7",
+            "passwordHash": "KMA92BUBl6aNXvwTeMijtA==:3rgNaOuXlnLciOeZjNWPgQv1EY3IbaR2M7EPOjCrBLU=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s09",
+            "nickname": "学生8",
+            "passwordHash": "XuJrmZMFSdjB8nJ+5Uz0UA==:wRHWK5Vwlekh/ZkwJQA/pUYpCfr8akbakGnzY4Qvbm8=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s10",
+            "nickname": "学生9",
+            "passwordHash": "PIcMoykhzmO2u2Z4gBwYQA==:1SL5MPJP0GhFziyaAP8Bau0fIynRdaIt/WX8l8nNWvs=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s11",
+            "nickname": "学生10",
+            "passwordHash": "aFasftLFcr9Q4sJ1ptWeww==:H4QeZdbOVVWZDEpHE5V8qqhrSo6t9O9OkJ3KDEPFK9E=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s12",
+            "nickname": "学生11",
+            "passwordHash": "Q8UPe8nqhp/b+4ECH4Wo4Q==:0t+d3EG72HKUDlRj6VcplANxZOyFMirwUhaLG16Lsi8=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s13",
+            "nickname": "学生12",
+            "passwordHash": "cdmn56Mj0qGjuCnl4OnyrA==:jtwBdr58JYv5ZtrZnVg2LMvoLefqqrGpr0xOuCiLO68=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s14",
+            "nickname": "学生13",
+            "passwordHash": "rY2KHNIUtB5u/V4KNwQtLg==:oVorrxEY2rCFl1YQ6hwtuMVRKeiH0yOr3newvHXzjjU=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s15",
+            "nickname": "学生14",
+            "passwordHash": "k5ngLm9y4bo4Iokq4bmOVQ==:J7srukbBOoiqzNVEby2ijkVII4hCmVk2r/MfN8Wc9Bk=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s16",
+            "nickname": "学生15",
+            "passwordHash": "IsErKco9HM8CBc+BE1BISw==:tL5pFatntemegpnEnx8mwPYU0LHYm5voayNmZUlpj4Q=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s17",
+            "nickname": "学生16",
+            "passwordHash": "d2kYvTs6kRuDcHoaaduycQ==:7EnHvzsnUIdZQn8Sk1ReYKJ7UldXw8Ewuqu1oeillwc=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s18",
+            "nickname": "学生17",
+            "passwordHash": "SQkATPEZb/UKcVVX3qF1uQ==:pcmKHfOH557zr8oMYkYoznp1120s7r0a6qTly7U+reI=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s19",
+            "nickname": "学生18",
+            "passwordHash": "SDJQCdQNBlBscW1JByH1Lg==:BPc+aHu7326q5h94dwMwVJPbTRZPwT4f9gerA16Om4w=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s20",
+            "nickname": "学生19",
+            "passwordHash": "ydPR/oGd2ZqDh9i5CEkVgA==:IcbyMuEFGeHO4EDyhYehH/3het6lr5qz9j/xvQtxuEc=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s21",
+            "nickname": "学生20",
+            "passwordHash": "guAzED/fgW9eK5aVlwOGfA==:+yL82WTVIRYQx7E6mDxUuAKHdWG5BQXuXMB5IagRYtM=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s22",
+            "nickname": "学生21",
+            "passwordHash": "YHB11thxb8gQXRBPjuNVRQ==:xJ+SgiXD7PZ5nevHvyowRwfP5A+iwJTz3lL/96JJbGc=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s23",
+            "nickname": "学生22",
+            "passwordHash": "5KhAJ9nvsyMjqxEXKLW5jQ==:ZuYkEOJ5pXKqfvYbRxgVYjyaBPwA0nrAzU1N1zXyeqM=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s24",
+            "nickname": "学生23",
+            "passwordHash": "LuaFmRwXKNakiZr5qeSEEw==:TxixC5bze/WJSSMKieODsUOTf2HMmYX7z2S2nstB+4k=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s25",
+            "nickname": "学生24",
+            "passwordHash": "h7WlZmLWp0S9JQz3YaCJXw==:sHIMlEQbKNuo73fe8AGWjnmROgF30+hhymVZh/iU1VI=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s26",
+            "nickname": "学生25",
+            "passwordHash": "3bqS8tTtEwIIl8K1SbzIww==:qJOnTWK9otFUEezrBTrzsFw47E/DaU8/8I9dkD1DZKw=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s27",
+            "nickname": "学生26",
+            "passwordHash": "v3fa9Y2SG8xuKK8zS8LoUA==:QIkjyDkLB3SnD3y1fgp6fZrTwJD2IZPjz74gRZALHMM=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s28",
+            "nickname": "学生27",
+            "passwordHash": "wzMpmD4ha26GuvK1MUfLEg==:SlydvryxVgg9PgwK8nO/iSlxVmFYcrgfpSuzmyanvbY=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s29",
+            "nickname": "学生28",
+            "passwordHash": "GLXSceozeJHywDCXpd+5mA==:q2HUAc6cvqxXiFr+p/f9EHLLNFIleYeMPNYpCwUJDIg=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s30",
+            "nickname": "学生29",
+            "passwordHash": "g1lBkAVdBN1UxCAnNJgtgQ==:59BPBFyzW9QkEY1+8mE376o5BL3GEPJZaZijSbs/tNI=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s31",
+            "nickname": "学生30",
+            "passwordHash": "D4P30bo7+vgWaCHC5nNFZg==:kynaVGD8+AuN7dqsW/peWJ01Is/EHPwrP4tdLbS4Lek=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s32",
+            "nickname": "学生31",
+            "passwordHash": "un0GSr8HPyJWf82Q55BtWA==:91pGXdJpQkbr02DI36/YqJrm/JdogfZ/1rG3JqVQ0QE=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s33",
+            "nickname": "学生32",
+            "passwordHash": "Km3nfnIlgyDvpM2l0+kQhw==:5PX+nqnMrRCun47+kYf7PdPJKbWqoJoVW/2SXrV/H60=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s34",
+            "nickname": "学生33",
+            "passwordHash": "DsfFpu1nH9eO5Cb6F0/J5A==:EoLbLGo9Z4vTcjS1/oXprVAkS3HST3LrBqJ8HkU9wd0=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s35",
+            "nickname": "学生34",
+            "passwordHash": "Neg4eVYyhnATwi2tpK/hvw==:yWkvhi9ppS5/NOPyu7Xyo+1elPEeWynHLkMHUkdso/w=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s36",
+            "nickname": "学生35",
+            "passwordHash": "eBpTjfixLvy4ikQu+32K6Q==:do+toEHVrfyY9wwDqKz3CRplcymxBKiCLdpf/d9M/aM=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s37",
+            "nickname": "学生36",
+            "passwordHash": "9LaFCSvX+DjJ09DFc9n8qA==:j9JtY02Am1L8qMHcInssDQg31WLdr+Cz3v7BdrUQy84=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s38",
+            "nickname": "学生37",
+            "passwordHash": "6W7ZabHcWLgfwGDaB1LLHQ==:+YL031Fj7pN7j5HwRwrDP8/5GqciqNwtiZZE3riPfuU=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s39",
+            "nickname": "学生38",
+            "passwordHash": "OxSYlwp0ZpEkeUKoejwfsA==:vYo+ZGwbCY607H0mlzf8Lc6MWuN5U46ID0bDeCVnDP0=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-s40",
+            "nickname": "学生39",
+            "passwordHash": "ZIZxeIoSqQ68w6Z9pHKAgQ==:EcTlc44OyxxSLkxFWEVnxARkIhZ3Wwunt7BWNq6KA0Q=",
+            "role": "STUDENT",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewComment": "学生自动注册",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-t01",
+            "nickname": "教师1",
+            "passwordHash": "KqFatBDSHmiBMkvmVX5AGQ==:96TvsniLJyuBlZG6PiT3VwJ4mbGx87MqEyZxq6d2U0o=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-t02",
+            "nickname": "教师2",
+            "passwordHash": "7bnEm/I1Utvm2euqi2pXyA==:vlDJ8/QyprPwjW0wr+eRzhrDLhI/8pr2KBKBAZnJQfI=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-aa-t03",
+            "nickname": "教师3",
+            "passwordHash": "fIth1GbdFRqDy+D+V27RQA==:rOVEpIhcoc2FrxKp9PM4z5zgNYOv0czO/qFa9lWQXw8=",
+            "role": "TEACHER",
+            "createdAt": "2026-10-27T20:43",
+            "status": "APPROVED",
+            "reviewerId": "leeds-demo-2026-u-admin01",
+            "reviewComment": "身份核实通过",
+            "reviewedAt": "2026-10-28T20:43"
+        }
+    ],
+    "clubMemberships": [
+        {
+            "id": "leeds-demo-2026-membership-1",
+            "clubId": "leeds-demo-2026-c-01",
+            "studentId": "leeds-demo-2026-u-student02",
+            "requestedAt": "2026-11-23T20:43",
+            "status": "APPROVED",
+            "reviewedAt": "2026-11-24T20:43",
+            "reviewerId": "leeds-demo-2026-u-student01",
+            "reviewComment": "演示审核"
+        },
+        {
+            "id": "leeds-demo-2026-membership-2",
+            "clubId": "leeds-demo-2026-c-02",
+            "studentId": "leeds-demo-2026-u-student03",
+            "requestedAt": "2026-11-23T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-membership-3",
+            "clubId": "leeds-demo-2026-c-03",
+            "studentId": "leeds-demo-2026-u-student04",
+            "requestedAt": "2026-11-23T20:43",
+            "status": "REJECTED",
+            "reviewedAt": "2026-11-24T20:43",
+            "reviewerId": "leeds-demo-2026-u-holder03",
+            "reviewComment": "演示审核"
+        },
+        {
+            "id": "leeds-demo-2026-membership-4",
+            "clubId": "leeds-demo-2026-c-04",
+            "studentId": "leeds-demo-2026-u-student05",
+            "requestedAt": "2026-11-23T20:43",
+            "status": "APPROVED",
+            "reviewedAt": "2026-11-24T20:43",
+            "reviewerId": "leeds-demo-2026-u-holder04",
+            "reviewComment": "演示审核"
+        },
+        {
+            "id": "leeds-demo-2026-membership-5",
+            "clubId": "leeds-demo-2026-c-05",
+            "studentId": "leeds-demo-2026-u-student06",
+            "requestedAt": "2026-11-23T20:43"
+        },
+        {
+            "id": "leeds-demo-2026-membership-6",
+            "clubId": "leeds-demo-2026-c-06",
+            "studentId": "leeds-demo-2026-u-student07",
+            "requestedAt": "2026-11-23T20:43",
+            "status": "REJECTED",
+            "reviewedAt": "2026-11-24T20:43",
+            "reviewerId": "leeds-demo-2026-u-holder06",
+            "reviewComment": "演示审核"
+        },
+        {
+            "id": "leeds-demo-2026-membership-7",
+            "clubId": "leeds-demo-2026-c-07",
+            "studentId": "leeds-demo-2026-u-student08",
+            "requestedAt": "2026-11-23T20:43",
+            "status": "APPROVED",
+            "reviewedAt": "2026-11-24T20:43",
+            "reviewerId": "leeds-demo-2026-u-holder07",
+            "reviewComment": "演示审核"
+        },
+        {
+            "id": "leeds-demo-2026-membership-8",
+            "clubId": "leeds-demo-2026-c-08",
+            "studentId": "leeds-demo-2026-u-student09",
+            "requestedAt": "2026-11-23T20:43"
+        }
+    ]
+}
