@@ -41,7 +41,7 @@
   let language = localStorage.getItem('campus-language') === 'en' ? 'en' : 'zh';
   const patterns = [
     [/^(\d+) 场已发布活动$/, '$1 published activities'], [/^(\d+) 场活动$/, '$1 activities'], [/^(\d+) 项待处理$/, '$1 awaiting review'], [/^(\d+) 个社团$/, '$1 clubs'], [/^(\d+) 个账号$/, '$1 accounts'], [/^(\d+) 条$/, '$1 items'], [/^(\d+) 人$/, '$1 people'],
-    [/^显示 (\d+) 个账号$/, 'Showing $1 accounts'], [/^显示 (\d+) 场活动$/, 'Showing $1 activities'], [/^(\d+) 条未读消息，请在站内收件箱查看$/, '$1 unread messages. Open your inbox.'], [/^(.*?)，(\d+) 条未读消息$/, (_, label, n) => `${en[label] || label}, ${n} unread messages`],
+    [/^显示 (\d+) 个账号$/, 'Showing $1 accounts'], [/^显示 (\d+) 场活动$/, 'Showing $1 activities'], [/^(\d+) 条未读消息，请在站内收件箱查看$/, '$1 unread messages. Open your inbox.'], [/^(.*?)，(\d+) 条未读消息$/, (_, label, n) => `${en[label] || label}, ${n} unread messages`], [/^(.*?)，(\d+) 项待处理$/, (_, label, n) => `${en[label] || label}, ${n} pending`],
     [/^(.+) · (学生|社团工作人员|审核老师|管理员)$/, (_, name, role) => `${name} · ${en[role]}`],
     [/^已报名 (\d+) \/ (\d+) 人（剩余 (\d+) 人）$/, '$1 / $2 registered ($3 places left)'],
     [/^活动进度：(.+)$/, (_, value) => `Status: ${en[value] || value}`], [/^活动信息已变更：(.+)$/, 'Activity updated: $1'],
