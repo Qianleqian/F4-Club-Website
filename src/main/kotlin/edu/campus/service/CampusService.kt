@@ -301,6 +301,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             "title" -> event.title
             "description" -> event.description
             "club" -> s.clubs.find { it.id == event.clubId }?.name ?: ""
+            "location" -> event.location
             else -> fail(400, "请求格式不正确，请检查输入")
         }
     }
