@@ -162,11 +162,11 @@ async function render(query = '') {
     } else if (tab === 'club-application') {
       const rows = await api('/club/applications');
       if (version !== renderVersion) return;
-      html = title('申请新社团', '审核通过后账号将转入新社团') + `<form id="club-application-form" class="panel stack"><label>社团名称<input name="name" minlength="2" maxlength="80" required></label><label>社团简介<textarea name="description" minlength="2" maxlength="1000" required></textarea></label><p>若原社团已有活动，需先安排其他在职负责人，才能转入新社团。</p><button class="button dark">提交申请</button></form><h3>申请记录</h3>` + (rows.length ? rows.map(r => `<article class="panel"><h3>${esc(r.name)} ${badge(r.status)}</h3><p>${esc(r.description)}</p><p>审核意见：${esc(r.comment || '暂无')}</p></article>`).join('') : empty('暂无申请记录'));
+      html = title('申请新社团', '审核通过后账号将转入新社团') + `<form id="club-application-form" class="panel stack"><label>社团名称<input name="name" minlength="2" maxlength="80" required></label><label>社团简介<textarea name="description" minlength="2" maxlength="1000" required></textarea></label><p>若原社团已有活动，需先安排其他在职负责人，才能转入新社团。</p><button class="button dark">提交申请</button></form><h3>申请记录</h3>` + (rows.length ? rows.map(r => `<article class="panel"><h3>${esc(r.name)} ${badge(r.status)}</h3><p data-i18n-skip>${esc(r.description)}</p><p>审核意见：${esc(r.comment || '暂无')}</p></article>`).join('') : empty('暂无申请记录'));
     } else if (tab === 'club-review') {
       const rows = (await api('/teacher/club-applications')).filter(r => r.status === 'PENDING');
       if (version !== renderVersion) return;
-      html = title('社团申请审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel club-review-form" data-id="${esc(r.id)}"><h3>${esc(r.name)}</h3><p>${esc(r.description)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>`).join('') : empty('没有待审核的申请'));
+      html = title('社团申请审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel club-review-form" data-id="${esc(r.id)}"><h3>${esc(r.name)}</h3><p data-i18n-skip>${esc(r.description)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>`).join('') : empty('没有待审核的申请'));
     } else if (tab === 'staff') {
       const rows = await api(user.role === 'ADMIN' ? '/admin/staff' : '/teacher/staff');
       if (version !== renderVersion) return;
@@ -202,7 +202,7 @@ async function render(query = '') {
       events = result;
       html = title('待审核活动', `${events.length} 项待处理`) + (events.length ? `<div class="review-list">${events.map(v => {
         const a = v.activity;
-        return `<form class="panel review-form" data-id="${a.id}"><h3>${esc(a.title)}</h3><span class="badge">${esc(v.clubName)}</span><p>提交人：${esc(v.creatorName)}</p><p>${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
+        return `<form class="panel review-form" data-id="${a.id}"><h3>${esc(a.title)}</h3><span class="badge">${esc(v.clubName)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
       }).join('')}</div>` : empty('待审核列表为空'));
     } else if (tab === 'approved' || tab === 'admin-events') {
       const admin = tab === 'admin-events';
@@ -258,7 +258,7 @@ function openLogin() { showAuth('login'); $('#login-dialog').showModal(); }
 function details(id) {
   const v = events.find(v => v.activity.id === id); if (!v) return;
   const a = v.activity;
-  $('#detail-content').innerHTML = `${badge(a.status)}<h2>${esc(a.title)}</h2><p class="muted">${esc(v.clubName)}</p><p class="detail-description">${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
+  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${esc(a.title)}</h2><p class="muted" data-i18n-skip>${esc(v.clubName)}</p><p class="detail-description">${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
   if (a.status === 'APPROVED') $('#detail-content').insertAdjacentHTML('beforeend', user?.role === 'STUDENT' ? `<button class="button dark" data-register="${esc(a.id)}">报名参加</button>` : !user ? '<button class="button dark" data-login>登录后报名</button>' : '');
   showDetail();
 }
@@ -268,7 +268,7 @@ function shareActivity(id) {
   if (!view) return;
   posterActivity = view;
   const url = new URL('/', location.origin); url.searchParams.set('activity', id);
-  $('#detail-content').innerHTML = `<h2>分享活动</h2><p>${esc(view.activity.title)}</p><p>活动链接：<a href="${esc(url.href)}">${esc(url.href)}</a></p><div id="share-qr" aria-label="活动链接二维码"></div><button id="poster-download" class="button dark">下载活动海报</button>`;
+  $('#detail-content').innerHTML = `<h2>分享活动</h2><p data-i18n-skip>${esc(view.activity.title)}</p><p>活动链接：<a href="${esc(url.href)}">${esc(url.href)}</a></p><div id="share-qr" aria-label="活动链接二维码"></div><button id="poster-download" class="button dark">下载活动海报</button>`;
   new QRCode($('#share-qr'), { text: url.href, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
   showDetail('share');
 }
@@ -279,10 +279,11 @@ function downloadPoster() {
   ctx.fillStyle = '#203b2d'; ctx.font = 'bold 54px sans-serif';
   const wrap = (text, x, y, width, lineHeight) => { let line = ''; for (const ch of text) { const next = line + ch; if (ctx.measureText(next).width > width && line) { ctx.fillText(line, x, y); y += lineHeight; line = ch; } else line = next; } ctx.fillText(line, x, y); return y + lineHeight; };
   let y = wrap(a.title, 70, 130, 760, 75); ctx.font = '30px sans-serif';
-  for (const line of [posterActivity.clubName + ' · ' + a.category, '时间：' + a.startsAt.replace('T', ' '), '地点：' + a.location, '报名截止：' + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
+  const english = window.getCampusLanguage?.() === 'en';
+  for (const line of [posterActivity.clubName + ' · ' + (window.translateUI?.(a.category) || a.category), (english ? 'Time: ' : '时间：') + a.startsAt.replace('T', ' '), (english ? 'Location: ' : '地点：') + a.location, (english ? 'Registration deadline: ' : '报名截止：') + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
   ctx.fillStyle = '#fff'; ctx.fillRect(70, 780, 270, 270); const qr = $('#share-qr canvas');
   if (!qr) { toast('二维码尚未生成，请重试'); return; }
-  ctx.drawImage(qr, 90, 800, 230, 230); ctx.fillStyle = '#203b2d'; ctx.font = '28px sans-serif'; ctx.fillText('扫码查看活动', 380, 930);
+  ctx.drawImage(qr, 90, 800, 230, 230); ctx.fillStyle = '#203b2d'; ctx.font = '28px sans-serif'; ctx.fillText(english ? 'Scan to view activity' : '扫码查看活动', 380, 930);
   const link = document.createElement('a'); link.download = 'activity-poster.png'; link.href = canvas.toDataURL('image/png'); link.click();
 }
 document.addEventListener('click', async event => {
@@ -312,10 +313,10 @@ document.addEventListener('click', async event => {
     if (d.joinClub) { await api(`/student/clubs/${d.joinClub}/join`, { method: 'POST' }); toast('申请已提交，请等待社团负责人审核'); }
     if (d.register) { await api(`/activities/${d.register}/registrations`, { method: 'POST' }); if ($('#detail-dialog').open) $('#detail-dialog').close(); toast('报名成功，可以在“我的报名”和站内消息中查看'); }
     if (d.cancel) {
-      if (!confirm('确认取消此活动？已报名学生将看到“已取消”状态。')) return;
+      if (!confirm(window.translateUI('确认取消此活动？已报名学生将看到“已取消”状态。'))) return;
       await api(`/club/activities/${d.cancel}/cancel`, { method: 'POST' }); toast('活动已取消');
     }
-    if (d.enable) { if (!confirm(`确认${d.value === 'true' ? '启用' : '禁用'}账号 ${d.name}？`)) return; await api(`/admin/users/${d.enable}/enabled`, { method: 'PATCH', body: { enabled: d.value === 'true' } }); toast('账号状态已更新'); }
+    if (d.enable) { const question = window.getCampusLanguage() === 'en' ? `${d.value === 'true' ? 'Enable' : 'Disable'} account ${d.name}?` : `确认${d.value === 'true' ? '启用' : '禁用'}账号 ${d.name}？`; if (!confirm(question)) return; await api(`/admin/users/${d.enable}/enabled`, { method: 'PATCH', body: { enabled: d.value === 'true' } }); toast('账号状态已更新'); }
     if (d.participants || d.adminParticipants) {
       const rows = await api(d.adminParticipants ? `/admin/activities/${d.adminParticipants}/participants` : `/club/activities/${d.participants}/participants`);
       $('#detail-content').innerHTML = `<h2>报名名单</h2>${rows.length ? `<ul>${rows.map(r => `<li>${esc(r.student.name)}（${esc(r.student.username)}）<br><span class="muted">${date(r.registeredAt)}</span></li>`).join('')}</ul>` : '<p class="muted">暂时没有学生报名。</p>'}`;
