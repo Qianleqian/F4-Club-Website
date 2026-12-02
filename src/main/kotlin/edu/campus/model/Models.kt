@@ -77,7 +77,7 @@ data class CreateUserRequest(
 
 @Serializable data class EndTimeRequest(val endsAt: String)
 
-@Serializable data class Notification(val id: String, val userId: String, val text: String, val createdAt: String, val read: Boolean = false)
+@Serializable data class Notification(val id: String, val userId: String, val text: String, val createdAt: String, val read: Boolean = false, val targetTab: String = "")
 @Serializable data class ActivityChange(val id: String, val activityId: String, val actorId: String, val summary: String, val createdAt: String)
 @Serializable data class ClubApplication(val id: String, val name: String, val description: String, val applicantId: String,
     val status: ActivityStatus = ActivityStatus.PENDING, val comment: String = "", val createdAt: String)

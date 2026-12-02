@@ -3,7 +3,49 @@ const roles = { STUDENT: '学生', CLUB_STAFF: '社团工作人员', TEACHER: '�
 const statuses = { PENDING: '待审核', APPROVED: '已发布', REJECTED: '已驳回', CANCELLED: '已取消' };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const date = value => esc(value.replace('T', ' ').slice(0, 16));
-let user = null, tab = 'discover', clubs = [], events = [], postRows = [], toastTimer, renderVersion = 0;
+let user = null, tab = 'discover', clubs = [], events = [], postRows = [], toastTimer, renderVersion = 0, unreadVersion = 0;
+
+// Older saved notifications have no targetTab. Interpret only known message formats.
+function notificationTab(message, role) {
+  if (message.targetTab) return message.targetTab;
+  const text = message.text || '';
+  if (role === 'STUDENT') {
+    if (/^(已提交加入|欢迎加入|加入「)/.test(text)) return 'my-clubs';
+    if (/^(恭喜成功报名|报名活动|活动提醒|活动「)/.test(text)) return 'registered';
+  }
+  if (role === 'CLUB_STAFF') {
+    if (text.includes('请在成员审核中处理')) return 'membership-review';
+    if (text.startsWith('社团申请「')) return 'club-application';
+    if (text.startsWith('公告「')) return 'club-posts';
+    if (text.startsWith('活动「')) return 'club';
+  }
+  return '';
+}
+
+async function refreshUnread() {
+  const currentUser = user;
+  const version = ++unreadVersion;
+  if (!currentUser) return;
+  try {
+    const messages = await api('/messages');
+    if (version !== unreadVersion || user?.id !== currentUser.id) return;
+    const counts = { messages: 0 };
+    for (const message of messages) {
+      if (message.read) continue;
+      counts.messages++;
+      const target = notificationTab(message, currentUser.role);
+      if (target && target !== 'messages') counts[target] = (counts[target] || 0) + 1;
+    }
+    document.querySelectorAll('#navigation button[data-tab]').forEach(button => {
+      const count = counts[button.dataset.tab] || 0;
+      const badge = button.querySelector('.nav-unread');
+      badge.hidden = count === 0;
+      badge.textContent = count > 99 ? '99+' : String(count);
+      button.setAttribute('aria-label', button.dataset.label + (count ? `，${count} 条未读消息` : ''));
+      button.title = count ? `${count} 条未读消息，请在站内收件箱查看` : '';
+    });
+  } catch { /* Keep existing counts on temporary network errors. */ }
+}
 
 async function api(path, options = {}) {
   const response = await fetch('/api' + path, {
@@ -26,9 +68,10 @@ function navigation() {
   if (user?.role === 'CLUB_STAFF') tabs.push(['club', '▤', '社团活动'], ['create', '+', '创建活动'], ['club-application', '+', '申请新社团'], ['membership-review', '✓', '成员审核'], ['club-posts', '▤', '管理公告'], ['reviews', '▤', '审核记录']);
   if (user?.role === 'TEACHER') tabs.push(['review', '✓', '审核活动'], ['approved', '▤', '已通过活动'], ['club-review', '✓', '社团申请'], ['staff', '▤', '负责人名单'], ['reviews', '▤', '审核记录'], ['review-posts', '✓', '公告审核']);
   if (user?.role === 'ADMIN') tabs.push(['accounts', '▤', '账号管理'], ['account-applications', '✓', '注册审核'], ['admin-events', '▤', '全部活动'], ['staff', '▤', '负责人名单'], ['reviews', '▤', '审核记录'], ['new-user', '+', '创建账号']);
-  $('#navigation').innerHTML = tabs.map(([key, icon, label]) => `<button data-tab="${key}" class="${tab === key ? 'active' : ''}" ${tab === key ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</button>`).join('');
+  $('#navigation').innerHTML = tabs.map(([key, icon, label]) => `<button data-tab="${key}" data-label="${label}" class="${tab === key ? 'active' : ''}" ${tab === key ? 'aria-current="page"' : ''}><span class="nav-label-text"><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</span><span class="nav-unread" aria-hidden="true" hidden></span></button>`).join('');
   $('#identity').textContent = user ? `${user.name} · ${roles[user.role]}` : '校园社团活动平台';
   $('#login-open').hidden = Boolean(user); $('#logout').hidden = !user;
+  void refreshUnread();
 }
 const title = (heading, subtitle = '') => `<div class="section-head"><h2 tabindex="-1">${heading}<small>${subtitle}</small></h2></div>`;
 const empty = text => `<div class="empty">${text}</div>`;
@@ -279,7 +322,7 @@ document.addEventListener('click', async event => {
       showDetail(); return;
     }
     await render();
-  } catch (error) { toast(error.message); }
+  } catch (error) { toast(error.message); void refreshUnread(); }
   finally { button.disabled = false; }
 });
 function filterAccounts() {
@@ -360,6 +403,7 @@ document.addEventListener('submit', async event => {
     if (form.id === 'login-form') $('#login-error').textContent = error.message;
     else if (form.id === 'register-form') $('#register-error').textContent = error.message;
     else toast(error.message);
+    void refreshUnread();
   } finally { if (submit) submit.disabled = false; }
 });
 (async () => {
@@ -370,3 +414,5 @@ document.addEventListener('submit', async event => {
   const shareId = new URL(location.href).searchParams.get('activity');
   if (shareId) { if (events.some(v => v.activity.id === shareId)) details(shareId); else toast('活动不存在、未公开或已取消'); }
 })();
+setInterval(() => { if (user && !document.hidden) void refreshUnread(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && user) void refreshUnread(); });
