@@ -3,10 +3,21 @@ const roles = { STUDENT: '学生', CLUB_STAFF: '社团工作人员', TEACHER: '�
 const statuses = { PENDING: '待审核', APPROVED: '已发布', REJECTED: '已驳回', CANCELLED: '已取消' };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const date = value => esc(value.replace('T', ' ').slice(0, 16));
-function bilingualContent(value, type, suppliedEnglish = '', activityId = '') {
+function bilingualContent(value, type, suppliedEnglish = '', activityId = '', scope = 'activities', field = type) {
   const original = String(value || '');
   const english = suppliedEnglish || window.activityTranslation?.(type, original) || '';
-  return `<span data-bilingual-zh="${esc(original)}" data-bilingual-en="${esc(english)}" data-activity-id="${esc(activityId)}" data-translation-field="${esc(type)}" data-i18n-skip>${esc(original)}</span>`;
+  return `<span data-bilingual-zh="${esc(original)}" data-bilingual-en="${esc(english)}" data-activity-id="${esc(activityId)}" data-translation-scope="${esc(scope)}" data-translation-field="${esc(field)}" data-i18n-skip>${esc(original)}</span>`;
+}
+function clubContent(clubName, id) { return bilingualContent(clubName, 'club', '', id, 'clubs', 'club'); }
+function personContent(name) { return `<span data-i18n-skip>${esc(name)}</span>`; }
+function privateContent(value, id, scope, field) {
+  const source = String(value || '');
+  const translated = window.translateSystemToEnglish?.(source) || source;
+  return bilingualContent(source, 'private', /[\u3400-\u9fff]/.test(translated) ? '' : translated, id, scope, field);
+}
+function clubOption(c) {
+  const english = window.activityTranslation?.('club', c.name) || '';
+  return `<option value="${esc(c.id)}" data-bilingual-zh="${esc(c.name)}" data-bilingual-en="${esc(english)}" data-activity-id="${esc(c.id)}" data-translation-scope="clubs" data-translation-field="club">${esc(c.name)}</option>`;
 }
 let user = null, tab = 'discover', clubs = [], events = [], postRows = [], toastTimer, renderVersion = 0, unreadVersion = 0;
 
@@ -94,7 +105,7 @@ function navigation() {
   if (user?.role === 'TEACHER') tabs.push(['review', '✓', '审核活动'], ['approved', '▤', '已通过活动'], ['club-review', '✓', '社团申请'], ['staff', '▤', '负责人名单'], ['reviews', '▤', '审核记录'], ['review-posts', '✓', '公告审核']);
   if (user?.role === 'ADMIN') tabs.push(['accounts', '▤', '账号管理'], ['account-applications', '✓', '注册审核'], ['admin-events', '▤', '全部活动'], ['staff', '▤', '负责人名单'], ['reviews', '▤', '审核记录'], ['new-user', '+', '创建账号']);
   $('#navigation').innerHTML = tabs.map(([key, icon, label]) => `<button data-tab="${key}" data-label="${label}" class="${tab === key ? 'active' : ''}" ${tab === key ? 'aria-current="page"' : ''}><span class="nav-label-text"><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</span><span class="nav-unread" aria-hidden="true" hidden></span></button>`).join('');
-  $('#identity').textContent = user ? `${user.name} · ${roles[user.role]}` : '校园社团活动平台';
+  $('#identity').innerHTML = user ? `${personContent(user.name)} · <span>${esc(roles[user.role])}</span>` : '校园社团活动平台';
   $('#login-open').hidden = Boolean(user); $('#logout').hidden = !user;
   void refreshUnread();
 }
@@ -116,7 +127,7 @@ function card(view, mode = 'discover') {
     <p>地点 ${bilingualContent(a.location, 'location', '', a.id)}</p><p>时间 ${date(a.startsAt)}${a.endsAt ? ` 至 ${date(a.endsAt)}` : ''}</p>
     ${a.status === 'APPROVED' ? `<p>活动进度：${phase(a)}</p>` : ''}${a.updatedAt ? `<p>活动信息已变更：${date(a.updatedAt)}</p>` : ''}
     <div class="meta">已报名 ${view.registeredCount} / ${a.capacity} 人（剩余 ${Math.max(0, a.capacity - view.registeredCount)} 人）<br>报名截止 ${date(a.deadline)}</div>
-    ${a.reviewComment && mode === 'club' ? `<p>审核意见：${esc(a.reviewComment)}</p>` : ''}
+    ${a.reviewComment && mode === 'club' ? `<p><span>审核意见：</span>${privateContent(a.reviewComment, a.id, 'activities', 'reviewComment')}</p>` : ''}
     <div class="actions"><button class="button outline" data-detail="${a.id}">活动详情</button>
     ${a.status === 'APPROVED' ? `<button class="button outline" data-share="${esc(a.id)}">分享及海报</button>` : ''}
     ${user && ['club', 'admin', 'approved', 'registered'].includes(mode) ? `<button class="button outline" data-history="${esc(a.id)}">修改记录</button>` : ''}
@@ -139,7 +150,7 @@ function activityForm(a = null) {
     <label>活动开始时间<input name="startsAt" type="datetime-local" value="${esc(a?.startsAt || '')}" required></label>
     <label>活动结束时间<input name="endsAt" type="datetime-local" value="${esc(a?.endsAt || '')}"></label>
     <label class="full check-label"><input type="checkbox" name="membersOnly" ${a?.membersOnly ? 'checked' : ''}>仅限本社团成员报名</label>
-    <label class="full">参加条件（文字说明）<input name="requirements" maxlength="500" value="${esc(a?.requirements || '本校在读学生')}" required></label>
+    <label class="full">参加条件（文字说明）<input name="requirements" maxlength="500" value="${esc(a?.requirements || (window.getCampusLanguage?.() === 'en' ? 'Current students' : '本校在读学生'))}" required></label>
     <p class="hint full">日期按北京时间填写。仅勾选的社团成员限制会自动校验；其他文字条件需组织者自行核实。</p>
     <div class="full actions"><button class="button dark" type="submit">提交审核</button>${a ? '<button class="button outline" type="button" data-cancel-edit="club">放弃修改</button>' : ''}</div>${a ? '<p class="hint full">修改后活动将重新审核，已有报名保留。</p>' : ''}</form>`;
 }
@@ -149,7 +160,7 @@ function userForm() {
     <label>姓名<input name="name" maxlength="50" required></label>
     <label>初始密码<input type="password" name="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
     <label>角色<select name="role" id="new-role">${Object.entries(roles).map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></label>
-    <label id="club-field" hidden>所属社团<select name="clubId">${clubs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label>
+    <label id="club-field" hidden>所属社团<select name="clubId">${clubs.map(clubOption).join('')}</select></label>
     <div class="full"><button class="button dark" type="submit">创建账号</button></div></form>`;
 }
 async function render(query = '') {
@@ -166,7 +177,7 @@ async function render(query = '') {
       if (version !== renderVersion) return;
       events = result;
       html = title('发现活动', `${events.length} 场已发布活动`) + `<form id="search-form" class="search"><input name="q" aria-label="搜索活动或社团" placeholder="搜索活动名称或社团…" value="${esc(query)}"><label>活动日期<input type="date" id="activity-date"></label><label>兴趣分类<select id="activity-category"><option value="">全部</option>${['音乐','运动','学术','艺术','公益','其他'].map(c => `<option>${c}</option>`).join('')}</select></label><button class="button dark">搜索</button></form><p id="filter-summary" role="status"></p>`;
-      if (user?.role === 'STUDENT') html += `<div class="club-overview"><section class="panel"><h3>我的社团</h3><p>${memberships.some(m => m.status === 'APPROVED') ? memberships.filter(m => m.status === 'APPROVED').map(m => esc(m.clubName)).join('、') : '你还没有加入社团'}${memberships.some(m => m.status === 'PENDING') ? `<br>申请审核中：${memberships.filter(m => m.status === 'PENDING').map(m => esc(m.clubName)).join('、')}` : ''}</p><button class="button outline" data-tab="my-clubs">查看我的社团</button></section><section class="panel"><h3>全部社团</h3><p>浏览并选择想加入的社团。</p><button class="button outline" data-tab="all-clubs">浏览全部社团</button></section></div>`;
+      if (user?.role === 'STUDENT') html += `<div class="club-overview"><section class="panel"><h3>我的社团</h3><p>${memberships.some(m => m.status === 'APPROVED') ? memberships.filter(m => m.status === 'APPROVED').map(m => clubContent(m.clubName, m.clubId)).join('、') : '你还没有加入社团'}${memberships.some(m => m.status === 'PENDING') ? `<br>申请审核中：${memberships.filter(m => m.status === 'PENDING').map(m => clubContent(m.clubName, m.clubId)).join('、')}` : ''}</p><button class="button outline" data-tab="my-clubs">查看我的社团</button></section><section class="panel"><h3>全部社团</h3><p>浏览并选择想加入的社团。</p><button class="button outline" data-tab="all-clubs">浏览全部社团</button></section></div>`;
       html += events.length ? `<div class="grid">${events.map(v => card(v)).join('')}</div>` : empty('暂时没有符合条件的活动');
     } else if (tab === 'posts' || tab === 'club-posts' || tab === 'review-posts') {
       const mine = tab === 'club-posts', reviewing = tab === 'review-posts';
@@ -174,28 +185,28 @@ async function render(query = '') {
       if (version !== renderVersion) return;
       html = title(mine ? '管理社团公告' : reviewing ? '公告审核' : '社团公告', `${postRows.length} 条`);
       if (mine) html += `<form id="post-form" class="panel stack"><h3>发布新公告</h3><label>标题<input name="title" minlength="2" maxlength="100" required></label><label>正文<textarea name="content" minlength="2" maxlength="5000" required></textarea></label><div class="actions"><button class="button dark">提交教师审核</button><button type="button" class="button outline" data-cancel-edit="club-posts" hidden>放弃修改</button></div><p class="hint">修改已发布公告后需要重新审核。</p></form>`;
-      html += postRows.length ? postRows.map(v => `<article class="panel"><h3>${esc(v.post.title)}</h3><p>${esc(v.clubName)} · ${esc(v.creatorName)} · ${date(v.post.createdAt)}</p>${badge(v.post.status)}<p class="detail-description">${esc(v.post.content)}</p>${mine && v.post.reviewComment ? `<p>审核意见：${esc(v.post.reviewComment)}</p>` : ''}${mine ? `<button class="button outline" data-edit-post="${esc(v.post.id)}">编辑并重新送审</button>` : ''}${reviewing ? `<form class="post-review-form" data-id="${esc(v.post.id)}"><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过并发布</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>` : ''}</article>`).join('') : empty('暂无公告');
+      html += postRows.length ? postRows.map(v => `<article class="panel"><h3>${bilingualContent(v.post.title, 'post', '', v.post.id, 'posts', 'title')}</h3><p>${clubContent(v.clubName, v.post.clubId)} · ${personContent(v.creatorName)} · ${date(v.post.createdAt)}</p>${badge(v.post.status)}<p class="detail-description">${bilingualContent(v.post.content, 'post', '', v.post.id, 'posts', 'description')}</p>${mine && v.post.reviewComment ? `<p><span>审核意见：</span>${privateContent(v.post.reviewComment, v.post.id, 'posts', 'reviewComment')}</p>` : ''}${mine ? `<button class="button outline" data-edit-post="${esc(v.post.id)}">编辑并重新送审</button>` : ''}${reviewing ? `<form class="post-review-form" data-id="${esc(v.post.id)}"><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过并发布</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>` : ''}</article>`).join('') : empty('暂无公告');
     } else if (tab === 'reviews') {
       const path = user.role === 'TEACHER' ? '/teacher/reviews' : user.role === 'ADMIN' ? '/admin/reviews' : '/club/reviews';
       const rows = await api(path);
       if (version !== renderVersion) return;
-      html = title('审核记录', '记录活动、社团和公告的每次审核') + (rows.length ? rows.map(r => `<article class="panel"><p>${esc(r.kind)} · ${esc(r.targetTitle)} · ${r.approved ? '通过' : '驳回'}</p><p>审核人：${esc(r.reviewerName)} · ${date(r.reviewedAt)}</p><p>意见：${esc(r.comment || '无')}</p></article>`).join('') : empty('暂无审核记录'));
+      html = title('审核记录', '记录活动、社团和公告的每次审核') + (rows.length ? rows.map(r => `<article class="panel"><p><span>${esc(r.kind)}</span> · ${bilingualContent(r.targetTitle, r.kind === '活动' ? 'title' : r.kind === '公告' ? 'post' : 'club', '', r.targetId, r.kind === '活动' ? 'activities' : r.kind === '公告' ? 'posts' : 'club-applications', r.kind === '社团' ? 'name' : 'title')} · <span>${r.approved ? '通过' : '驳回'}</span></p><p><span>审核人：</span>${personContent(r.reviewerName)} · ${date(r.reviewedAt)}</p><p><span>意见：</span>${r.comment ? privateContent(r.comment, r.id, 'reviews', 'comment') : '<span>无</span>'}</p></article>`).join('') : empty('暂无审核记录'));
     } else if (tab === 'messages') {
       const rows = await api('/messages');
       if (version !== renderVersion) return;
-      html = title('站内收件箱', '报名、社团审核、活动变更与取消通知') + (rows.length ? rows.map(m => `<article class="panel"><p>${esc(m.text)}</p><p>${date(m.createdAt)} · ${m.read ? '已读' : '未读'}</p>${m.read ? '' : `<button class="button outline" data-read="${esc(m.id)}">标记已读</button>`}</article>`).join('') : empty('暂无消息'));
+      html = title('站内收件箱', '报名、社团审核、活动变更与取消通知') + (rows.length ? rows.map(m => `<article class="panel"><p>${privateContent(m.text, m.id, 'messages', 'text')}</p><p>${date(m.createdAt)} · ${m.read ? '已读' : '未读'}</p>${m.read ? '' : `<button class="button outline" data-read="${esc(m.id)}">标记已读</button>`}</article>`).join('') : empty('暂无消息'));
     } else if (tab === 'club-application') {
       const rows = await api('/club/applications');
       if (version !== renderVersion) return;
-      html = title('申请新社团', '审核通过后账号将转入新社团') + `<form id="club-application-form" class="panel stack"><label>社团名称<input name="name" minlength="2" maxlength="80" required></label><label>社团简介<textarea name="description" minlength="2" maxlength="1000" required></textarea></label><p>若原社团已有活动，需先安排其他在职负责人，才能转入新社团。</p><button class="button dark">提交申请</button></form><h3>申请记录</h3>` + (rows.length ? rows.map(r => `<article class="panel"><h3>${esc(r.name)} ${badge(r.status)}</h3><p data-i18n-skip>${esc(r.description)}</p><p>审核意见：${esc(r.comment || '暂无')}</p></article>`).join('') : empty('暂无申请记录'));
+      html = title('申请新社团', '审核通过后账号将转入新社团') + `<form id="club-application-form" class="panel stack"><label>社团名称<input name="name" minlength="2" maxlength="80" required></label><label>社团简介<textarea name="description" minlength="2" maxlength="1000" required></textarea></label><p>若原社团已有活动，需先安排其他在职负责人，才能转入新社团。</p><button class="button dark">提交申请</button></form><h3>申请记录</h3>` + (rows.length ? rows.map(r => `<article class="panel"><h3>${bilingualContent(r.name, 'application', '', r.id, 'club-applications', 'name')} ${badge(r.status)}</h3><p data-i18n-skip>${bilingualContent(r.description, 'application', '', r.id, 'club-applications', 'description')}</p><p><span>审核意见：</span>${r.comment ? privateContent(r.comment, r.id, 'club-applications', 'comment') : '<span>暂无</span>'}</p></article>`).join('') : empty('暂无申请记录'));
     } else if (tab === 'club-review') {
       const rows = (await api('/teacher/club-applications')).filter(r => r.status === 'PENDING');
       if (version !== renderVersion) return;
-      html = title('社团申请审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel club-review-form" data-id="${esc(r.id)}"><h3>${esc(r.name)}</h3><p data-i18n-skip>${esc(r.description)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>`).join('') : empty('没有待审核的申请'));
+      html = title('社团申请审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel club-review-form" data-id="${esc(r.id)}"><h3>${bilingualContent(r.name, 'application', '', r.id, 'club-applications', 'name')}</h3><p data-i18n-skip>${bilingualContent(r.description, 'application', '', r.id, 'club-applications', 'description')}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写"></textarea></label><div class="actions"><button name="decision" value="approve" class="button dark">通过</button><button name="decision" value="reject" class="button danger">驳回</button></div></form>`).join('') : empty('没有待审核的申请'));
     } else if (tab === 'staff') {
       const rows = await api(user.role === 'ADMIN' ? '/admin/staff' : '/teacher/staff');
       if (version !== renderVersion) return;
-      html = title('社团负责人名单', `${rows.length} 人`) + (rows.length ? `<div class="panel table-wrap"><table><thead><tr><th>姓名</th><th>账号</th><th>所属社团</th><th>状态</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.username)}</td><td>${esc(clubs.find(c => c.id === r.clubId)?.name || '—')}</td><td>${r.enabled ? '正常' : '已禁用'}</td></tr>`).join('')}</tbody></table></div>` : empty('暂无负责人'));
+      html = title('社团负责人名单', `${rows.length} 人`) + (rows.length ? `<div class="panel table-wrap"><table><thead><tr><th>姓名</th><th>账号</th><th>所属社团</th><th>状态</th></tr></thead><tbody>${rows.map(r => `<tr><td>${personContent(r.name)}</td><td data-i18n-skip>${esc(r.username)}</td><td>${clubContent(clubs.find(c => c.id === r.clubId)?.name || '—', r.clubId)}</td><td>${r.enabled ? '正常' : '已禁用'}</td></tr>`).join('')}</tbody></table></div>` : empty('暂无负责人'));
     } else if (tab === 'my-clubs' || tab === 'all-clubs') {
       const membershipRows = await api('/student/club-memberships');
       if (version !== renderVersion) return;
@@ -205,12 +216,12 @@ async function render(query = '') {
       if (version !== renderVersion) return;
       clubs = all;
       const rows = tab === 'my-clubs' ? all.filter(c => ids.has(c.id)) : all;
-      const pendingSummary = tab === 'my-clubs' ? membershipRows.filter(m => m.status === 'PENDING').map(m => esc(m.clubName)) : [];
-      html = title(tab === 'my-clubs' ? '我的社团' : '全部社团', `${rows.length} 个社团`) + (pendingSummary.length ? `<p class="panel">申请审核中：${pendingSummary.join('、')}</p>` : '') + (rows.length ? `<div class="grid">${rows.map(c => `<article class="panel"><h3>${esc(c.name)}</h3><p>${ids.has(c.id) ? '已加入' : statusesByClub.get(c.id)?.status === 'PENDING' ? '申请审核中' : statusesByClub.get(c.id)?.status === 'REJECTED' ? `申请未通过：${esc(statusesByClub.get(c.id).reviewComment)}` : '尚未加入'}</p>${!ids.has(c.id) && statusesByClub.get(c.id)?.status !== 'PENDING' ? `<button class="button dark" data-join-club="${esc(c.id)}">申请加入</button>` : ''}</article>`).join('')}</div>` : empty('你还没有加入社团，请前往“全部社团”选择。'));
+      const pendingSummary = tab === 'my-clubs' ? membershipRows.filter(m => m.status === 'PENDING').map(m => clubContent(m.clubName, m.clubId)) : [];
+      html = title(tab === 'my-clubs' ? '我的社团' : '全部社团', `${rows.length} 个社团`) + (pendingSummary.length ? `<p class="panel">申请审核中：${pendingSummary.join('、')}</p>` : '') + (rows.length ? `<div class="grid">${rows.map(c => `<article class="panel"><h3>${clubContent(c.name, c.id)}</h3><p>${ids.has(c.id) ? '已加入' : statusesByClub.get(c.id)?.status === 'PENDING' ? '申请审核中' : statusesByClub.get(c.id)?.status === 'REJECTED' ? `申请未通过：${esc(statusesByClub.get(c.id).reviewComment)}` : '尚未加入'}</p>${!ids.has(c.id) && statusesByClub.get(c.id)?.status !== 'PENDING' ? `<button class="button dark" data-join-club="${esc(c.id)}">申请加入</button>` : ''}</article>`).join('')}</div>` : empty('你还没有加入社团，请前往“全部社团”选择。'));
     } else if (tab === 'membership-review') {
       const rows = await api('/club/membership-applications');
       if (version !== renderVersion) return;
-      html = title('成员审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(m => `<form class="panel membership-review-form" data-id="${esc(m.id)}"><h3>${esc(m.studentName)}</h3><p>申请加入：${esc(m.clubName)} · 申请时间：${date(m.requestedAt)}</p><label>审核意见<textarea name="comment" maxlength="500" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过申请</button><button type="submit" name="decision" value="reject" class="button danger">驳回申请</button></div></form>`).join('') : empty('暂无待审核的成员申请'));
+      html = title('成员审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(m => `<form class="panel membership-review-form" data-id="${esc(m.id)}"><h3>${personContent(m.studentName)}</h3><p><span>申请加入：</span>${clubContent(m.clubName, m.clubId)} · <span>申请时间：</span>${date(m.requestedAt)}</p><label>审核意见<textarea name="comment" maxlength="500" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过申请</button><button type="submit" name="decision" value="reject" class="button danger">驳回申请</button></div></form>`).join('') : empty('暂无待审核的成员申请'));
     } else if (tab === 'registered') {
       const rows = await api('/student/registrations');
       if (version !== renderVersion) return;
@@ -227,7 +238,7 @@ async function render(query = '') {
       events = result;
       html = title('待审核活动', `${events.length} 项待处理`) + (events.length ? `<div class="review-list">${events.map(v => {
         const a = v.activity;
-        return `<form class="panel review-form" data-id="${a.id}"><h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><span class="badge">${bilingualContent(v.clubName, 'club', '', a.id)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
+        return `<form class="panel review-form" data-id="${a.id}"><h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><span class="badge">${bilingualContent(v.clubName, 'club', '', a.id)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br><span>参加条件：</span>${bilingualContent(a.requirements, 'requirements', '', a.id)}${a.membersOnly ? '<span>（仅限本社团成员）</span>' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
       }).join('')}</div>` : empty('待审核列表为空'));
     } else if (tab === 'approved' || tab === 'admin-events') {
       const admin = tab === 'admin-events';
@@ -237,11 +248,11 @@ async function render(query = '') {
     } else if (tab === 'account-applications') {
       const rows = await api('/admin/account-applications');
       if (version !== renderVersion) return;
-      html = title('注册审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel account-review-form" data-id="${esc(r.id)}"><h3>${esc(r.nickname)}</h3><p>申请身份：${esc(roles[r.role])}${r.clubName ? ` · 所属社团：${esc(r.clubName)}` : ''}</p><p>申请时间：${date(r.createdAt)}</p><label>审核意见<textarea name="comment" maxlength="500" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过注册</button><button type="submit" name="decision" value="reject" class="button danger">驳回申请</button></div></form>`).join('') : empty('暂无待审核的注册申请'));
+      html = title('注册审核', `${rows.length} 项待处理`) + (rows.length ? rows.map(r => `<form class="panel account-review-form" data-id="${esc(r.id)}"><h3>${personContent(r.nickname)}</h3><p><span>申请身份：</span><span>${esc(roles[r.role])}</span>${r.clubName ? ` · <span>所属社团：</span>${clubContent(r.clubName, r.clubId)}` : ''}</p><p>申请时间：${date(r.createdAt)}</p><label>审核意见<textarea name="comment" maxlength="500" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过注册</button><button type="submit" name="decision" value="reject" class="button danger">驳回申请</button></div></form>`).join('') : empty('暂无待审核的注册申请'));
     } else if (tab === 'accounts') {
       const rows = await api('/admin/users');
       if (version !== renderVersion) return;
-      html = title('账号管理', `${rows.length} 个账号`) + `<div class="panel"><label>搜索账号或姓名<input id="account-search" type="search" placeholder="输入账号或姓名"></label><label>角色分类<select id="account-filter"><option value="all">全部账号</option><option value="students">学生（含社团负责人）</option><option value="TEACHER">教师</option><option value="ADMIN">管理员</option></select></label></div><p id="account-summary" role="status">显示 ${rows.length} 个账号</p><div class="panel table-wrap" role="region" aria-label="账号列表，可横向滚动" tabindex="0"><table><thead><tr><th scope="col">账号</th><th>姓名</th><th>角色</th><th>社团</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows.map(r => `<tr data-role="${r.role}" data-search="${esc((r.username + ' ' + r.name).toLowerCase())}"><td>${esc(r.username)}</td><td>${esc(r.name)}</td><td>${roles[r.role]}</td><td>${esc(clubs.find(c => c.id === r.clubId)?.name || '—')}</td><td>${r.enabled ? '正常' : '已禁用'}</td><td><button class="button outline" data-enable="${r.id}" data-name="${esc(r.username)}" data-value="${!r.enabled}" aria-label="${r.enabled ? '禁用' : '启用'}账号 ${esc(r.username)}" ${r.id === user.id ? 'disabled' : ''}>${r.enabled ? '禁用' : '启用'}</button></td></tr>`).join('')}</tbody></table></div>`;
+      html = title('账号管理', `${rows.length} 个账号`) + `<div class="panel"><label>搜索账号或姓名<input id="account-search" type="search" placeholder="输入账号或姓名"></label><label>角色分类<select id="account-filter"><option value="all">全部账号</option><option value="students">学生（含社团负责人）</option><option value="TEACHER">教师</option><option value="ADMIN">管理员</option></select></label></div><p id="account-summary" role="status">显示 ${rows.length} 个账号</p><div class="panel table-wrap" role="region" aria-label="账号列表，可横向滚动" tabindex="0"><table><thead><tr><th scope="col">账号</th><th>姓名</th><th>角色</th><th>社团</th><th>状态</th><th>操作</th></tr></thead><tbody>${rows.map(r => `<tr data-role="${r.role}" data-search="${esc((r.username + ' ' + r.name).toLowerCase())}"><td data-i18n-skip>${esc(r.username)}</td><td>${personContent(r.name)}</td><td>${roles[r.role]}</td><td>${clubContent(clubs.find(c => c.id === r.clubId)?.name || '—', r.clubId)}</td><td>${r.enabled ? '正常' : '已禁用'}</td><td><button class="button outline" data-enable="${r.id}" data-name="${esc(r.username)}" data-value="${!r.enabled}" aria-label="${r.enabled ? '禁用' : '启用'}账号 ${esc(r.username)}" ${r.id === user.id ? 'disabled' : ''}>${r.enabled ? '禁用' : '启用'}</button></td></tr>`).join('')}</tbody></table></div>`;
     }
     if (version === renderVersion) { root.innerHTML = html; if (tab === 'discover') filterActivities(); }
   } catch (error) {
@@ -268,7 +279,7 @@ function showAuth(mode, notice = '') {
   $('#login-error').textContent = '';
   $('#register-error').textContent = '';
   if (registering) {
-    $('#register-club').innerHTML = '<option value="">暂无社团，稍后申请</option>' + clubs.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+    $('#register-club').innerHTML = '<option value="">暂无社团，稍后申请</option>' + clubs.map(clubOption).join('');
     updateRegisterRole();
   }
 }
@@ -283,7 +294,7 @@ function openLogin() { showAuth('login'); $('#login-dialog').showModal(); }
 function details(id) {
   const v = events.find(v => v.activity.id === id); if (!v) return;
   const a = v.activity;
-  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h2><p class="muted" data-i18n-skip>${bilingualContent(v.clubName, 'club', '', a.id)}</p><p class="detail-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
+  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h2><p class="muted" data-i18n-skip>${bilingualContent(v.clubName, 'club', '', a.id)}</p><p class="detail-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br><span>参加条件：</span>${bilingualContent(a.requirements, 'requirements', '', a.id)}${a.membersOnly ? '<span>（仅限本社团成员）</span>' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
   if (a.status === 'APPROVED') $('#detail-content').insertAdjacentHTML('beforeend', user?.role === 'STUDENT' ? `<button class="button dark" data-register="${esc(a.id)}">报名参加</button>` : !user ? '<button class="button dark" data-login>登录后报名</button>' : '');
   showDetail();
 }

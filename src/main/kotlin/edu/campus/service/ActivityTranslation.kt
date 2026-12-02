@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets
 import java.time.Duration
 import java.util.LinkedHashMap
 
-/** Translates activity fields only. Network errors leave the original content available. */
+/** Translates authorised activity, club and announcement fields. Network errors leave the original available. */
 class ActivityTranslation(private val fetch: (String) -> String? = ::requestTranslation) {
     private val cache = object : LinkedHashMap<String, String>(128, .75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, String>?) = size > 500
