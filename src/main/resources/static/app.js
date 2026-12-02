@@ -27,8 +27,19 @@ async function refreshUnread() {
   const version = ++unreadVersion;
   if (!currentUser) return;
   try {
-    const messages = await api('/messages');
+    const queues = currentUser.role === 'TEACHER' ? [
+      ['review', '/teacher/pending'], ['club-review', '/teacher/club-applications'], ['review-posts', '/teacher/posts']
+    ] : currentUser.role === 'ADMIN' ? [
+      ['account-applications', '/admin/account-applications']
+    ] : currentUser.role === 'CLUB_STAFF' ? [
+      ['membership-review', '/club/membership-applications']
+    ] : [];
+    const [messageResult, ...queueResults] = await Promise.allSettled([
+      api('/messages'), ...queues.map(([, path]) => api(path))
+    ]);
     if (version !== unreadVersion || user?.id !== currentUser.id) return;
+    if (messageResult.status !== 'fulfilled') return;
+    const messages = messageResult.value;
     const counts = { messages: 0 };
     for (const message of messages) {
       if (message.read) continue;
@@ -36,13 +47,22 @@ async function refreshUnread() {
       const target = notificationTab(message, currentUser.role);
       if (target && target !== 'messages') counts[target] = (counts[target] || 0) + 1;
     }
+    const pending = {};
+    queues.forEach(([key], index) => {
+      const result = queueResults[index];
+      // Queue badges represent pending work, not the number of notification messages.
+      if (result.status === 'fulfilled') pending[key] = key === 'club-review'
+        ? result.value.filter(item => item.status === 'PENDING').length : result.value.length;
+      else pending[key] = null;
+    });
     document.querySelectorAll('#navigation button[data-tab]').forEach(button => {
-      const count = counts[button.dataset.tab] || 0;
+      const isQueue = Object.hasOwn(pending, button.dataset.tab);
+      const count = isQueue ? pending[button.dataset.tab] : (counts[button.dataset.tab] || 0);
       const badge = button.querySelector('.nav-unread');
-      badge.hidden = count === 0;
+      badge.hidden = count == null || count === 0;
       badge.textContent = count > 99 ? '99+' : String(count);
-      button.setAttribute('aria-label', button.dataset.label + (count ? `，${count} 条未读消息` : ''));
-      button.title = count ? `${count} 条未读消息，请在站内收件箱查看` : '';
+      button.setAttribute('aria-label', button.dataset.label + (count ? (isQueue ? `，${count} 项待处理` : `，${count} 条未读消息`) : ''));
+      button.title = count ? (isQueue ? `${count} 项待处理` : `${count} 条未读消息，请在站内收件箱查看`) : '';
     });
   } catch { /* Keep existing counts on temporary network errors. */ }
 }
