@@ -14,6 +14,17 @@ class CampusServiceTest {
     @TempDir lateinit var directory: Path
     private val instant = LocalDateTime.of(2030, 1, 1, 12, 0)
     private fun service() = CampusService(LocalRepository(directory.resolve("state.json"))) { instant }
+    @Test fun `translation source checks access to unpublished activities`() {
+        val svc = service()
+        val event = svc.create("u-club", request())
+        assertEquals(event.title, svc.translationSource(event.id, "u-club", "title"))
+        assertEquals(event.description, svc.translationSource(event.id, "u-teacher", "description"))
+        assertRule(403) { svc.translationSource(event.id, null, "title") }
+        assertRule(403) { svc.translationSource(event.id, "u-student", "description") }
+        assertRule(400) { svc.translationSource(event.id, "u-teacher", "password") }
+        svc.review("u-teacher", event.id, ReviewRequest(true))
+        assertEquals(event.title, svc.translationSource(event.id, null, "title"))
+    }
     @Test fun `new role notifications keep their destinations and read status`() {
         val svc = service()
         val event = svc.create("u-club", request())

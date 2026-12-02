@@ -289,6 +289,21 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             .map { view(s, it) }
             .filter { (category.isBlank() || it.activity.category == category) && (query.isBlank() || "${it.activity.title} ${it.activity.description} ${it.clubName}".contains(query, true)) }
     }
+    fun translationSource(activityId: String, viewerId: String?, field: String): String = repository.read { s ->
+        val event = activity(s, activityId)
+        val viewer = viewerId?.let { id -> s.users.find { it.id == id && it.enabled } }
+        requireRule(event.status == ActivityStatus.APPROVED || viewer != null && (
+            viewer.role == Role.TEACHER || viewer.role == Role.ADMIN ||
+                viewer.role == Role.CLUB_STAFF && viewer.clubId == event.clubId ||
+                viewer.role == Role.STUDENT && s.registrations.any { it.studentId == viewer.id && it.activityId == event.id }
+        ), 403, "当前账号没有此操作权限")
+        when (field) {
+            "title" -> event.title
+            "description" -> event.description
+            "club" -> s.clubs.find { it.id == event.clubId }?.name ?: ""
+            else -> fail(400, "请求格式不正确，请检查输入")
+        }
+    }
     fun myActivities(id: String): List<ActivityView> = repository.read { s ->
         val user = actor(s, id, Role.CLUB_STAFF)
         s.activities.filter { it.clubId == user.clubId }.map { view(s, it) }

@@ -38,6 +38,34 @@
   };
   const original = new WeakMap();
   const attributeOriginal = new WeakMap();
+  const activityCache = new Map(), activityRequests = new Map(), translationQueue = [];
+  let translationsRunning = 0;
+  const translationKey = (id, field, source) => JSON.stringify([id, field, source]);
+  window.cachedActivityTranslation = (id, field, source) => activityCache.get(translationKey(id, field, source)) || '';
+  function pumpTranslations() {
+    while (translationsRunning < 2 && translationQueue.length) {
+      const {id, field, source, key, resolve} = translationQueue.shift();
+      translationsRunning++;
+      fetch(`/api/activities/${encodeURIComponent(id)}/translation?field=${encodeURIComponent(field)}`)
+        .then(response => response.ok ? response.json() : null)
+        .then(result => {
+          if (!result?.translated || result.source !== source || typeof result.text !== 'string') return null;
+          if (activityCache.size >= 500) activityCache.delete(activityCache.keys().next().value);
+          activityCache.set(key, result.text);
+          return result.text;
+        }).catch(() => null).then(resolve).finally(() => {
+          translationsRunning--; activityRequests.delete(key); pumpTranslations();
+        });
+    }
+  }
+  function requestTranslation(id, field, source) {
+    const key = translationKey(id, field, source);
+    if (activityCache.has(key)) return Promise.resolve(activityCache.get(key));
+    if (activityRequests.has(key)) return activityRequests.get(key);
+    const pending = new Promise(resolve => { translationQueue.push({id, field, source, key, resolve}); });
+    activityRequests.set(key, pending); pumpTranslations();
+    return pending;
+  }
   let language = localStorage.getItem('campus-language') === 'en' ? 'en' : 'zh';
   const patterns = [
     [/^(\d+) 场已发布活动$/, '$1 published activities'], [/^(\d+) 场活动$/, '$1 activities'], [/^(\d+) 项待处理$/, '$1 awaiting review'], [/^(\d+) 个社团$/, '$1 clubs'], [/^(\d+) 个账号$/, '$1 accounts'], [/^(\d+) 条$/, '$1 items'], [/^(\d+) 人$/, '$1 people'],
@@ -85,6 +113,21 @@
   }
   function translateElement(element) {
     if (element.id === 'language-toggle' || element.id === 'auth-language-toggle') return;
+    if (element.hasAttribute('data-bilingual-zh')) {
+      const {activityId, translationField, bilingualZh} = element.dataset;
+      if (language === 'en' && !element.dataset.bilingualEn && activityId && /[\u3400-\u9fff]/.test(bilingualZh) && !element.dataset.translationState) {
+        element.dataset.translationState = 'pending';
+        requestTranslation(activityId, translationField, bilingualZh).then(text => {
+          if (!element.isConnected || element.dataset.bilingualZh !== bilingualZh) return;
+          if (text) { element.dataset.bilingualEn = text; element.dataset.translationState = 'done'; }
+          else element.dataset.translationState = 'failed';
+          translateElement(element);
+        });
+      }
+      let text = language === 'en' && element.dataset.bilingualEn ? element.dataset.bilingualEn : bilingualZh;
+      if (language === 'en' && element.dataset.translationState === 'failed') text += ' (Translation unavailable)';
+      if (element.textContent !== text) element.textContent = text;
+    }
     if (element.tagName === 'OPTION' && !element.hasAttribute('value')) element.setAttribute('value', element.textContent);
     let entries = attributeOriginal.get(element) || {};
     for (const name of ['placeholder','aria-label','title']) {
@@ -118,6 +161,7 @@
     document.querySelectorAll('#language-toggle,#auth-language-toggle').forEach(button => button.addEventListener('click', () => {
       language = language === 'en' ? 'zh' : 'en';
       localStorage.setItem('campus-language', language);
+      if (language === 'en') document.querySelectorAll('[data-translation-state="failed"]').forEach(element => delete element.dataset.translationState);
       updateLanguage();
     }));
     new MutationObserver(records => {

@@ -3,6 +3,11 @@ const roles = { STUDENT: '学生', CLUB_STAFF: '社团工作人员', TEACHER: '�
 const statuses = { PENDING: '待审核', APPROVED: '已发布', REJECTED: '已驳回', CANCELLED: '已取消' };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const date = value => esc(value.replace('T', ' ').slice(0, 16));
+function bilingualContent(value, type, suppliedEnglish = '', activityId = '') {
+  const original = String(value || '');
+  const english = suppliedEnglish || window.activityTranslation?.(type, original) || '';
+  return `<span data-bilingual-zh="${esc(original)}" data-bilingual-en="${esc(english)}" data-activity-id="${esc(activityId)}" data-translation-field="${esc(type)}" data-i18n-skip>${esc(original)}</span>`;
+}
 let user = null, tab = 'discover', clubs = [], events = [], postRows = [], toastTimer, renderVersion = 0, unreadVersion = 0;
 
 // Older saved notifications have no targetTab. Interpret only known message formats.
@@ -106,8 +111,8 @@ function phase(a) {
 function card(view, mode = 'discover') {
   const a = view.activity;
   const registered = mode === 'registered';
-  return `<article class="card"><div class="card-banner">${esc(view.clubName)} / CAMPUS CLUB</div><div class="card-body">
-    ${badge(a.status)} <span class="badge">${esc(a.category)}</span> ${a.membersOnly ? '<span class="badge">仅限本社团成员</span>' : ''}<h3>${esc(a.title)}</h3><p class="card-description">${esc(a.description)}</p>
+  return `<article class="card"><div class="card-banner">${bilingualContent(view.clubName, 'club', '', a.id)} / CAMPUS CLUB</div><div class="card-body">
+    ${badge(a.status)} <span class="badge">${esc(a.category)}</span> ${a.membersOnly ? '<span class="badge">仅限本社团成员</span>' : ''}<h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><p class="card-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p>
     <p>地点 ${esc(a.location)}</p><p>时间 ${date(a.startsAt)}${a.endsAt ? ` 至 ${date(a.endsAt)}` : ''}</p>
     ${a.status === 'APPROVED' ? `<p>活动进度：${phase(a)}</p>` : ''}${a.updatedAt ? `<p>活动信息已变更：${date(a.updatedAt)}</p>` : ''}
     <div class="meta">已报名 ${view.registeredCount} / ${a.capacity} 人（剩余 ${Math.max(0, a.capacity - view.registeredCount)} 人）<br>报名截止 ${date(a.deadline)}</div>
@@ -222,7 +227,7 @@ async function render(query = '') {
       events = result;
       html = title('待审核活动', `${events.length} 项待处理`) + (events.length ? `<div class="review-list">${events.map(v => {
         const a = v.activity;
-        return `<form class="panel review-form" data-id="${a.id}"><h3>${esc(a.title)}</h3><span class="badge">${esc(v.clubName)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
+        return `<form class="panel review-form" data-id="${a.id}"><h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><span class="badge">${bilingualContent(v.clubName, 'club', '', a.id)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
       }).join('')}</div>` : empty('待审核列表为空'));
     } else if (tab === 'approved' || tab === 'admin-events') {
       const admin = tab === 'admin-events';
@@ -278,7 +283,7 @@ function openLogin() { showAuth('login'); $('#login-dialog').showModal(); }
 function details(id) {
   const v = events.find(v => v.activity.id === id); if (!v) return;
   const a = v.activity;
-  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${esc(a.title)}</h2><p class="muted" data-i18n-skip>${esc(v.clubName)}</p><p class="detail-description">${esc(a.description)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
+  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h2><p class="muted" data-i18n-skip>${bilingualContent(v.clubName, 'club', '', a.id)}</p><p class="detail-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
   if (a.status === 'APPROVED') $('#detail-content').insertAdjacentHTML('beforeend', user?.role === 'STUDENT' ? `<button class="button dark" data-register="${esc(a.id)}">报名参加</button>` : !user ? '<button class="button dark" data-login>登录后报名</button>' : '');
   showDetail();
 }
@@ -288,7 +293,7 @@ function shareActivity(id) {
   if (!view) return;
   posterActivity = view;
   const url = new URL('/', location.origin); url.searchParams.set('activity', id);
-  $('#detail-content').innerHTML = `<h2>分享活动</h2><p data-i18n-skip>${esc(view.activity.title)}</p><p>活动链接：<a href="${esc(url.href)}">${esc(url.href)}</a></p><div id="share-qr" aria-label="活动链接二维码"></div><button id="poster-download" class="button dark">下载活动海报</button>`;
+  $('#detail-content').innerHTML = `<h2>分享活动</h2><p data-i18n-skip>${bilingualContent(view.activity.title, 'title', view.activity.titleEn, view.activity.id)}</p><p>活动链接：<a href="${esc(url.href)}">${esc(url.href)}</a></p><div id="share-qr" aria-label="活动链接二维码"></div><button id="poster-download" class="button dark">下载活动海报</button>`;
   new QRCode($('#share-qr'), { text: url.href, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
   showDetail('share');
 }
@@ -298,9 +303,10 @@ function downloadPoster() {
   const ctx = canvas.getContext('2d'); ctx.fillStyle = '#e6ebdc'; ctx.fillRect(0, 0, 900, 1200);
   ctx.fillStyle = '#203b2d'; ctx.font = 'bold 54px sans-serif';
   const wrap = (text, x, y, width, lineHeight) => { let line = ''; for (const ch of text) { const next = line + ch; if (ctx.measureText(next).width > width && line) { ctx.fillText(line, x, y); y += lineHeight; line = ch; } else line = next; } ctx.fillText(line, x, y); return y + lineHeight; };
-  let y = wrap(a.title, 70, 130, 760, 75); ctx.font = '30px sans-serif';
   const english = window.getCampusLanguage?.() === 'en';
-  for (const line of [posterActivity.clubName + ' · ' + (window.translateUI?.(a.category) || a.category), (english ? 'Time: ' : '时间：') + a.startsAt.replace('T', ' '), (english ? 'Location: ' : '地点：') + a.location, (english ? 'Registration deadline: ' : '报名截止：') + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
+  let y = wrap(english ? (a.titleEn || window.activityTranslation?.('title', a.title) || window.cachedActivityTranslation?.(a.id, 'title', a.title) || a.title) : a.title, 70, 130, 760, 75); ctx.font = '30px sans-serif';
+  const clubName = english ? (window.activityTranslation?.('club', posterActivity.clubName) || window.cachedActivityTranslation?.(a.id, 'club', posterActivity.clubName) || posterActivity.clubName) : posterActivity.clubName;
+  for (const line of [clubName + ' · ' + (window.translateUI?.(a.category) || a.category), (english ? 'Time: ' : '时间：') + a.startsAt.replace('T', ' '), (english ? 'Location: ' : '地点：') + a.location, (english ? 'Registration deadline: ' : '报名截止：') + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
   ctx.fillStyle = '#fff'; ctx.fillRect(70, 780, 270, 270); const qr = $('#share-qr canvas');
   if (!qr) { toast('二维码尚未生成，请重试'); return; }
   ctx.drawImage(qr, 90, 800, 230, 230); ctx.fillStyle = '#203b2d'; ctx.font = '28px sans-serif'; ctx.fillText(english ? 'Scan to view activity' : '扫码查看活动', 380, 930);
