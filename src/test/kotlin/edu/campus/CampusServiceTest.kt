@@ -19,8 +19,10 @@ class CampusServiceTest {
         val event = svc.create("u-club", request())
         assertEquals(event.title, svc.translationSource(event.id, "u-club", "title"))
         assertEquals(event.description, svc.translationSource(event.id, "u-teacher", "description"))
+        assertEquals(event.location, svc.translationSource(event.id, "u-teacher", "location"))
         assertRule(403) { svc.translationSource(event.id, null, "title") }
         assertRule(403) { svc.translationSource(event.id, "u-student", "description") }
+        assertRule(403) { svc.translationSource(event.id, null, "location") }
         assertRule(400) { svc.translationSource(event.id, "u-teacher", "password") }
         svc.review("u-teacher", event.id, ReviewRequest(true))
         assertEquals(event.title, svc.translationSource(event.id, null, "title"))
