@@ -14,6 +14,22 @@ class CampusServiceTest {
     @TempDir lateinit var directory: Path
     private val instant = LocalDateTime.of(2030, 1, 1, 12, 0)
     private fun service() = CampusService(LocalRepository(directory.resolve("state.json"))) { instant }
+    @Test fun `new role notifications keep their destinations and read status`() {
+        val svc = service()
+        val event = svc.create("u-club", request())
+        val teacherMessage = svc.messages("u-teacher").single { it.targetTab == "review" }
+        assertFalse(teacherMessage.read)
+        assertFalse(svc.messages("u-student").any { it.id == teacherMessage.id })
+        svc.markRead("u-teacher", teacherMessage.id)
+        assertTrue(svc.messages("u-teacher").single { it.id == teacherMessage.id }.read)
+        svc.review("u-teacher", event.id, ReviewRequest(true))
+        assertTrue(svc.messages("u-club").any { it.targetTab == "club" && !it.read })
+        svc.register("u-student", event.id)
+        assertTrue(svc.messages("u-student").any { it.targetTab == "registered" && !it.read })
+        svc.registerAccount(RegisterRequest("审核测试教师", "password123", Role.TEACHER))
+        assertTrue(svc.messages("u-admin").any { it.targetTab == "account-applications" && !it.read })
+        assertTrue(service().messages("u-admin").any { it.targetTab == "account-applications" })
+    }
     private fun request(capacity: Int = 2) = ActivityRequest("测试活动", "活动介绍", "教学楼", "不限", capacity,
         instant.plusDays(1).toString(), instant.plusDays(2).toString())
     private fun assertRule(status: Int, block: () -> Unit) =

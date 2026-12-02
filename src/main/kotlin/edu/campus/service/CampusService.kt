@@ -27,8 +27,11 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         s.registrations.count { it.activityId == a.id },
         s.users.find { it.id == a.creatorId }?.name ?: "未知")
 
-    private fun notify(s: State, userId: String, text: String) {
-        s.notifications.add(Notification(UUID.randomUUID().toString(), userId, text, now().toString()))
+    private fun notify(s: State, userId: String, text: String, targetTab: String = "") {
+        s.notifications.add(Notification(UUID.randomUUID().toString(), userId, text, now().toString(), targetTab = targetTab))
+    }
+    private fun notifyRole(s: State, role: Role, text: String, targetTab: String) {
+        s.users.filter { it.role == role && it.enabled }.forEach { notify(s, it.id, text, targetTab) }
     }
     private fun logChange(s: State, activityId: String, actorId: String, summary: String) {
         s.history.add(ActivityChange(UUID.randomUUID().toString(), activityId, actorId, summary, now().toString()))
@@ -61,6 +64,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         val post = old?.copy(title = request.title.trim(), content = request.content.trim(), status = ActivityStatus.PENDING, reviewComment = "")
             ?: ClubPost(UUID.randomUUID().toString(), user.clubId!!, id, request.title.trim(), request.content.trim(), now().toString())
         if (old == null) s.posts.add(post) else s.posts[s.posts.indexOf(old)] = post
+        notifyRole(s, Role.TEACHER, "有新的公告待审核：${post.title}", "review-posts")
         post
     }
     fun reviewPost(id: String, postId: String, request: ReviewRequest): ClubPost = repository.change { s ->
@@ -71,7 +75,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         val updated = post.copy(status = if (request.approved) ActivityStatus.APPROVED else ActivityStatus.REJECTED, reviewComment = request.comment.trim())
         s.posts[s.posts.indexOf(post)] = updated
         recordReview(s, "公告", post.id, post.title, post.clubId, teacher, request)
-        notify(s, post.creatorId, "公告「${post.title}」${if (request.approved) "已通过审核" else "未通过审核：${request.comment.trim()}"}")
+        notify(s, post.creatorId, "公告「${post.title}」${if (request.approved) "已通过审核" else "未通过审核：${request.comment.trim()}"}", "club-posts")
         updated
     }
     fun setReminder(id: String, registrationId: String, minutes: Int?): Reminder? = repository.change { s ->
@@ -104,7 +108,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
                 val user = s.users.find { it.id == reg?.studentId }
                 if (reg != null && event != null && user?.enabled == true && event.status == ActivityStatus.APPROVED && r.sentFor != event.startsAt &&
                     !now().isBefore(parseDate(event.startsAt).minusMinutes(r.minutesBefore.toLong())) && now().isBefore(parseDate(event.startsAt))) {
-                    notify(s, reg.studentId, "活动提醒：「${event.title}」将于 ${event.startsAt.replace('T', ' ')} 开始，地点：${event.location}")
+                    notify(s, reg.studentId, "活动提醒：「${event.title}」将于 ${event.startsAt.replace('T', ' ')} 开始，地点：${event.location}", "registered")
                     s.reminders[s.reminders.indexOf(r)] = r.copy(sentFor = event.startsAt)
                 }
             }
@@ -136,7 +140,10 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         requireRule(name.length in 2..80 && description.length in 2..1000, 400, "社团名称或简介长度不正确")
         requireRule(s.clubs.none { it.name.equals(name, true) } && s.clubApplications.none { it.name.equals(name, true) && it.status == ActivityStatus.PENDING }, 409, "该社团已存在或正在审核")
         requireRule(s.clubApplications.none { it.applicantId == id && it.status == ActivityStatus.PENDING }, 409, "已有待审核的社团申请")
-        ClubApplication(UUID.randomUUID().toString(), name, description, id, createdAt = now().toString()).also { s.clubApplications.add(it) }
+        ClubApplication(UUID.randomUUID().toString(), name, description, id, createdAt = now().toString()).also {
+            s.clubApplications.add(it)
+            notifyRole(s, Role.TEACHER, "有新的社团申请待审核：$name", "club-review")
+        }
     }
     fun clubApplications(id: String): List<ClubApplication> = repository.read { s ->
         val user = actor(s, id, Role.CLUB_STAFF, Role.TEACHER, Role.ADMIN)
@@ -158,7 +165,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         val updated = application.copy(status = if (request.approved) ActivityStatus.APPROVED else ActivityStatus.REJECTED, comment = request.comment.trim())
         s.clubApplications[s.clubApplications.indexOf(application)] = updated
         recordReview(s, "社团", application.id, application.name, s.users.first { it.id == application.applicantId }.clubId.orEmpty(), teacher, request)
-        notify(s, application.applicantId, "社团申请「${application.name}」${if (request.approved) "已通过" else "未通过：${request.comment.trim()}"}")
+        notify(s, application.applicantId, "社团申请「${application.name}」${if (request.approved) "已通过" else "未通过：${request.comment.trim()}"}", "club-application")
         updated
     }
     fun staffList(id: String): List<PublicUser> = repository.read { s ->
@@ -182,15 +189,16 @@ class CampusService(private val repository: LocalRepository, private val now: ()
                 val club = s.clubs.first { it.id == request.clubId }
                 val membership = ClubMembership(UUID.randomUUID().toString(), club.id, student.id, now().toString())
                 s.clubMemberships.add(membership)
-                notify(s, student.id, "已提交加入「${club.name}」的申请，请等待社团负责人审核。")
+                notify(s, student.id, "已提交加入「${club.name}」的申请，请等待社团负责人审核。", "my-clubs")
                 s.users.filter { it.role == Role.CLUB_STAFF && it.enabled && it.clubId == club.id }.forEach {
-                    notify(s, it.id, "${student.name}申请加入「${club.name}」，请在成员审核中处理。")
+                    notify(s, it.id, "${student.name}申请加入「${club.name}」，请在成员审核中处理。", "membership-review")
                 }
             }
             RegisterResult("学生账号注册成功，请使用昵称和密码登录", false)
         } else {
             s.accountApplications.add(AccountApplication(UUID.randomUUID().toString(), nickname, hash, request.role,
                 if (request.role == Role.CLUB_STAFF) request.clubId else null, now().toString()))
+            notifyRole(s, Role.ADMIN, "有新的身份注册申请待审核：$nickname", "account-applications")
             RegisterResult("注册申请已提交，请等待管理员审核后登录", true)
         }
     }
@@ -252,9 +260,9 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         requireRule(s.clubMemberships.none { it.studentId == id && it.clubId == clubId && it.status != MembershipStatus.REJECTED }, 409, "你已加入该社团或申请正在审核")
         val membership = ClubMembership(UUID.randomUUID().toString(), club.id, id, now().toString())
         s.clubMemberships.add(membership)
-        notify(s, id, "已提交加入「${club.name}」的申请，请等待社团负责人审核。")
+        notify(s, id, "已提交加入「${club.name}」的申请，请等待社团负责人审核。", "my-clubs")
         s.users.filter { it.role == Role.CLUB_STAFF && it.enabled && it.clubId == club.id }.forEach {
-            notify(s, it.id, "${student.name}申请加入「${club.name}」，请在成员审核中处理。")
+            notify(s, it.id, "${student.name}申请加入「${club.name}」，请在成员审核中处理。", "membership-review")
         }
         membership
     }
@@ -273,7 +281,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             reviewedAt = now().toString(), reviewerId = staff.id, reviewComment = request.comment.trim())
         s.clubMemberships[s.clubMemberships.indexOf(membership)] = updated
         val club = s.clubs.first { it.id == membership.clubId }
-        notify(s, membership.studentId, if (request.approved) "欢迎加入「${club.name}」！你的申请已通过，可以在我的社团中查看。" else "加入「${club.name}」的申请未通过：${request.comment.trim()}。")
+        notify(s, membership.studentId, if (request.approved) "欢迎加入「${club.name}」！你的申请已通过，可以在我的社团中查看。" else "加入「${club.name}」的申请未通过：${request.comment.trim()}。", "my-clubs")
         membershipView(s, updated)
     }
     fun published(query: String, category: String = ""): List<ActivityView> = repository.read { s ->
@@ -301,7 +309,10 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         requireRule(request.endsAt.isBlank() || parseDate(request.endsAt).isAfter(start), 400, "结束时间应晚于开始时间")
         Activity(UUID.randomUUID().toString(), user.clubId!!, user.id, request.title.trim(),
             request.description.trim(), request.location.trim(), request.requirements.trim(),
-            request.capacity, deadline.toString(), start.toString(), endsAt = request.endsAt, category = request.category, membersOnly = request.membersOnly).also { s.activities.add(it) }
+            request.capacity, deadline.toString(), start.toString(), endsAt = request.endsAt, category = request.category, membersOnly = request.membersOnly).also {
+            s.activities.add(it)
+            notifyRole(s, Role.TEACHER, "有新的活动待审核：${it.title}", "review")
+        }
     }
 
     fun edit(id: String, activityId: String, request: ActivityRequest): Activity = repository.change { s ->
@@ -339,7 +350,8 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             if (event.category != updated.category) "分类：${event.category} → ${updated.category}" else null
         ).joinToString("；").ifBlank { "重新提交审核" }
         logChange(s, event.id, id, changes)
-        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${updated.title}」已修改并重新送审：$changes") }
+        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${updated.title}」已修改并重新送审：$changes", "registered") }
+        notifyRole(s, Role.TEACHER, "有活动修改后待重新审核：${updated.title}", "review")
         updated
     }
 
@@ -355,7 +367,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         val updated = event.copy(endsAt = endsAt, updatedAt = now().toString())
         s.activities[s.activities.indexOf(event)] = updated
         logChange(s, event.id, id, "教师设置结束时间：$endsAt")
-        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」的结束时间已更新为 $endsAt") }
+        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」的结束时间已更新为 $endsAt", "registered") }
         updated
     }
     fun allActivities(id: String): List<ActivityView> = repository.read { s ->
@@ -387,8 +399,8 @@ class CampusService(private val repository: LocalRepository, private val now: ()
             reviewComment = request.comment.trim(), reviewerId = teacher.id)
         s.activities[s.activities.indexOf(event)] = updated
         recordReview(s, "活动", event.id, event.title, event.clubId, teacher, request)
-        notify(s, event.creatorId, "活动「${event.title}」${if (request.approved) "已通过审核" else "未通过审核：${request.comment.trim()}"}")
-        if (event.updatedAt != null) s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」重新审核${if (request.approved) "已通过" else "未通过"}") }
+        notify(s, event.creatorId, "活动「${event.title}」${if (request.approved) "已通过审核" else "未通过审核：${request.comment.trim()}"}", "club")
+        if (event.updatedAt != null) s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」重新审核${if (request.approved) "已通过" else "未通过"}", "registered") }
         updated
     }
 
@@ -407,13 +419,13 @@ class CampusService(private val repository: LocalRepository, private val now: ()
                 else -> null
             }
             if (reason != null) {
-                notify(s, id, "报名活动「${event?.title ?: "未知活动"}」失败：$reason。")
+                notify(s, id, "报名活动「${event?.title ?: "未知活动"}」失败：$reason。", "registered")
                 Pair<Registration?, RuleViolation?>(null, RuleViolation(if (event == null) 404 else 409, reason))
             } else {
                 val activity = event!!
                 val registration = Registration(UUID.randomUUID().toString(), activityId, id, now().toString())
                 s.registrations.add(registration)
-                notify(s, id, "恭喜成功报名「${activity.title}」活动，请同学们注意活动地点并合理安排时间。")
+                notify(s, id, "恭喜成功报名「${activity.title}」活动，请同学们注意活动地点并合理安排时间。", "registered")
                 Pair<Registration?, RuleViolation?>(registration, null)
             }
         }
@@ -438,7 +450,7 @@ class CampusService(private val repository: LocalRepository, private val now: ()
         val updated = event.copy(status = ActivityStatus.CANCELLED)
         s.activities[s.activities.indexOf(event)] = updated
         logChange(s, event.id, id, "活动已取消")
-        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」已取消") }
+        s.registrations.filter { it.activityId == event.id }.forEach { notify(s, it.studentId, "活动「${event.title}」已取消", "registered") }
         updated
     }
 
