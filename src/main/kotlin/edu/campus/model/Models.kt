@@ -73,6 +73,7 @@ data class CreateUserRequest(
 )
 @Serializable data class EnabledRequest(val enabled: Boolean)
 @Serializable data class Message(val message: String)
+@Serializable data class ContentTranslation(val text: String, val translated: Boolean, val source: String)
 @Serializable data class PublicConfig(val demoLoginEnabled: Boolean)
 
 @Serializable data class EndTimeRequest(val endsAt: String)
