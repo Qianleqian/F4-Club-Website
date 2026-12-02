@@ -2,13 +2,17 @@ package edu.campus.routes
 
 import edu.campus.model.*
 import edu.campus.service.CampusService
+import edu.campus.service.ActivityTranslation
 import io.ktor.server.request.*
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.sessions.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 fun Route.authRoutes(service: CampusService) {
+    val translator = ActivityTranslation()
     get("/api/config") {
         call.respond(PublicConfig(Role.entries.none { System.getenv("BOOTSTRAP_${it.name}_PASSWORD") != null }))
     }
@@ -27,4 +31,9 @@ fun Route.authRoutes(service: CampusService) {
     get("/api/posts") { call.respond(service.publicPosts()) }
     get("/api/clubs") { call.respond(service.clubs()) }
     get("/api/activities") { call.respond(service.published(call.request.queryParameters["q"].orEmpty(), call.request.queryParameters["category"].orEmpty())) }
+    get("/api/activities/{id}/translation") {
+        val source = service.translationSource(call.recordId(), call.sessions.get<LoginSession>()?.userId, call.request.queryParameters["field"].orEmpty())
+        val translated = withContext(Dispatchers.IO) { translator.translate(source) }
+        call.respond(ContentTranslation(translated ?: source, translated != null, source))
+    }
 }
