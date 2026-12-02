@@ -17,6 +17,18 @@
     '为了促进社团成员们积极融入，于12月1日下午5点40在西部操场进行社团交流活动，大家可以积极参加':'A club social at the West Sports Ground at 5:40 pm on 1 December to help members get to know one another. All members are welcome.',
     '为对于新同学参加本社团欢迎活动，欢迎所有新老社员参加！\n活动地点为学生活动中心图书馆一楼本周五下午3点':'A welcome event for new ACM members. New and existing members are welcome. The event is at 3 pm this Friday on the first floor of the Student Activity Centre Library.'
   };
+  const categories = {
+    '音乐':'Music', '运动':'Sports', '学术':'Academic', '艺术':'Arts', '公益':'Volunteering', '其他':'Other',
+    '体育运动':'Sports', '艺术与设计':'Art and Design', '科技与编程':'Technology and Programming',
+    '摄影与影像':'Photography and Film', '文学与文化':'Literature and Culture', '音乐与演奏':'Music and Performance',
+    '公益志愿':'Volunteering', '户外与旅行':'Outdoor Activities and Travel', '语言交流':'Language Exchange', '职业发展':'Career Development'
+  };
+  const locations = {
+    '学生活动中心':'Student Activity Centre',
+    '犀浦校区 · 学生活动中心':'Xipu Campus · Student Activity Centre',
+    '犀浦校区图书馆1号报告厅':'Xipu Campus Library · Lecture Hall 1',
+    '西部操场':'West Sports Ground'
+  };
   const groups = ['Comics Association','Pottery Club','Photography Association','Hanfu Club','Tea Culture Association','ACM Association','Basketball Association','Table Tennis Association'];
   const chinese = ['漫画协会','陶艺社','摄影协会','汉服社','茶文化协会','ACM协会','篮球协会','乒乓球协会'];
   for (let i = 0; i < 24; i++) {
@@ -24,6 +36,6 @@
     titles[`【演示】${chinese[group]}交流活动${num}`] = `[Demo] ${groups[group]} Meetup ${num}`;
     descriptions[`课程展示用的虚构活动${String(i + 1).padStart(2, '0')}`] = `Fictional activity ${String(i + 1).padStart(2, '0')} for the course demonstration.`;
   }
-  const translations = {club: clubs, title: titles, description: descriptions};
+  const translations = {club: clubs, title: titles, description: descriptions, category: categories, location: locations};
   window.activityTranslation = (type, value) => translations[type]?.[value] || '';
 })();

@@ -11,7 +11,7 @@
     '申请加入社团（可稍后申请）':'Apply to join a club (optional)','所属社团（必选）':'Club (required)','暂无社团，稍后申请':'No club for now','设置密码':'Set password','确认密码':'Confirm password','提交注册':'Register','已有账号？登录':'Already registered? Sign in',
     '发现活动':'Discover activities','社团公告':'Club announcements','站内收件箱':'Inbox','我的报名':'My registrations','我的社团':'My clubs','全部社团':'All clubs','社团活动':'Club activities','创建活动':'Create activity','申请新社团':'Apply for a new club','成员审核':'Membership review','管理公告':'Manage announcements','审核记录':'Review history','审核活动':'Review activities','已通过活动':'Approved activities','社团申请':'Club applications','负责人名单':'Club organisers','公告审核':'Review announcements','账号管理':'Manage accounts','注册审核':'Review registrations','全部活动':'All activities','创建账号':'Create account',
     '待审核':'Pending','已发布':'Published','已驳回':'Rejected','已取消':'Cancelled','未开始':'Not started','结束时间未设置':'End time not set','进行中':'In progress','已结束':'Ended',
-    '仅限本社团成员':'Club members only','仅限本社团成员报名':'Only club members may register','活动详情':'Activity details','分享及海报':'Share and poster','修改记录':'Change history','编辑并重新送审':'Edit and resubmit','报名名单':'Participants','取消活动':'Cancel activity','报名参加':'Register','已报名':'Registered','登录报名':'Sign in to register','登录后报名':'Sign in to register',
+    '仅限本社团成员':'Club members only','仅限本社团成员报名':'Only club members may register','活动详情':'Activity details','分享及海报':'Share and poster','修改记录':'Change history','编辑并重新送审':'Edit and resubmit','报名名单':'Participants','取消活动':'Cancel activity','报名参加':'Register','已报名':'Registered','登录报名':'Sign in to register','登录后报名':'Sign in to register','地点：':'Location: ',
     '编辑社团活动':'Edit club activity','创建社团活动':'Create club activity','提交后将进入老师的审核列表':'Submitted activities are sent to teachers for review','活动名称':'Activity title','例如：周末吉他交流会':'For example: Weekend guitar meetup','活动简介':'Description','介绍活动内容和安排':'Describe the activity and its schedule','活动分类':'Category','地点':'Location','人数上限':'Capacity','报名截止时间':'Registration deadline','活动开始时间':'Start time','活动结束时间':'End time',
     '音乐':'Music','运动':'Sports','学术':'Academic','艺术':'Arts','公益':'Volunteering','其他':'Other','参加条件（文字说明）':'Eligibility (description)','本校在读学生':'Current students','日期按北京时间填写。仅勾选的社团成员限制会自动校验；其他文字条件需组织者自行核实。':'Times are in Beijing time. Only the club membership restriction is checked automatically; organisers must verify other requirements.','提交审核':'Submit for review','放弃修改':'Discard changes','修改后活动将重新审核，已有报名保留。':'Edited activities must be reviewed again; existing registrations are retained.',
     '为账号分配角色和所属社团':'Assign a role and club to the account','账号':'Username','3–30 位字母、数字或下划线':'3–30 letters, numbers or underscores','姓名':'Name','初始密码':'Initial password','角色':'Role','所属社团':'Club','正在加载…':'Loading…',
@@ -66,6 +66,7 @@
     activityRequests.set(key, pending); pumpTranslations();
     return pending;
   }
+  window.requestActivityTranslation = requestTranslation;
   let language = localStorage.getItem('campus-language') === 'en' ? 'en' : 'zh';
   const patterns = [
     [/^(\d+) 场已发布活动$/, '$1 published activities'], [/^(\d+) 场活动$/, '$1 activities'], [/^(\d+) 项待处理$/, '$1 awaiting review'], [/^(\d+) 个社团$/, '$1 clubs'], [/^(\d+) 个账号$/, '$1 accounts'], [/^(\d+) 条$/, '$1 items'], [/^(\d+) 人$/, '$1 people'],
