@@ -112,8 +112,8 @@ function card(view, mode = 'discover') {
   const a = view.activity;
   const registered = mode === 'registered';
   return `<article class="card"><div class="card-banner">${bilingualContent(view.clubName, 'club', '', a.id)} / CAMPUS CLUB</div><div class="card-body">
-    ${badge(a.status)} <span class="badge">${esc(a.category)}</span> ${a.membersOnly ? '<span class="badge">仅限本社团成员</span>' : ''}<h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><p class="card-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p>
-    <p>地点 ${esc(a.location)}</p><p>时间 ${date(a.startsAt)}${a.endsAt ? ` 至 ${date(a.endsAt)}` : ''}</p>
+    ${badge(a.status)} <span class="badge">${bilingualContent(a.category, 'category')}</span> ${a.membersOnly ? '<span class="badge">仅限本社团成员</span>' : ''}<h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><p class="card-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p>
+    <p>地点 ${bilingualContent(a.location, 'location', '', a.id)}</p><p>时间 ${date(a.startsAt)}${a.endsAt ? ` 至 ${date(a.endsAt)}` : ''}</p>
     ${a.status === 'APPROVED' ? `<p>活动进度：${phase(a)}</p>` : ''}${a.updatedAt ? `<p>活动信息已变更：${date(a.updatedAt)}</p>` : ''}
     <div class="meta">已报名 ${view.registeredCount} / ${a.capacity} 人（剩余 ${Math.max(0, a.capacity - view.registeredCount)} 人）<br>报名截止 ${date(a.deadline)}</div>
     ${a.reviewComment && mode === 'club' ? `<p>审核意见：${esc(a.reviewComment)}</p>` : ''}
@@ -227,7 +227,7 @@ async function render(query = '') {
       events = result;
       html = title('待审核活动', `${events.length} 项待处理`) + (events.length ? `<div class="review-list">${events.map(v => {
         const a = v.activity;
-        return `<form class="panel review-form" data-id="${a.id}"><h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><span class="badge">${bilingualContent(v.clubName, 'club', '', a.id)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
+        return `<form class="panel review-form" data-id="${a.id}"><h3>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h3><span class="badge">${bilingualContent(v.clubName, 'club', '', a.id)}</span><p>提交人：${esc(v.creatorName)}</p><p data-i18n-skip>${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>人数上限：${a.capacity}<br>报名截止：${date(a.deadline)}<br>活动开始：${date(a.startsAt)}</p><label>审核意见<textarea name="comment" maxlength="1000" placeholder="驳回时必须填写原因"></textarea></label><div class="actions"><button type="submit" name="decision" value="approve" class="button dark">通过并发布</button><button type="submit" name="decision" value="reject" class="button danger">驳回</button></div></form>`;
       }).join('')}</div>` : empty('待审核列表为空'));
     } else if (tab === 'approved' || tab === 'admin-events') {
       const admin = tab === 'admin-events';
@@ -283,7 +283,7 @@ function openLogin() { showAuth('login'); $('#login-dialog').showModal(); }
 function details(id) {
   const v = events.find(v => v.activity.id === id); if (!v) return;
   const a = v.activity;
-  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h2><p class="muted" data-i18n-skip>${bilingualContent(v.clubName, 'club', '', a.id)}</p><p class="detail-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${esc(a.location)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
+  $('#detail-content').innerHTML = `${badge(a.status)}<h2 data-i18n-skip>${bilingualContent(a.title, 'title', a.titleEn, a.id)}</h2><p class="muted" data-i18n-skip>${bilingualContent(v.clubName, 'club', '', a.id)}</p><p class="detail-description">${bilingualContent(a.description, 'description', a.descriptionEn, a.id)}</p><p>地点：${bilingualContent(a.location, 'location', '', a.id)}<br>参加条件：${esc(a.requirements)}${a.membersOnly ? '（仅限本社团成员）' : ''}<br>开始时间：${date(a.startsAt)}<br>报名截止：${date(a.deadline)}<br>人数：${v.registeredCount} / ${a.capacity}</p>`;
   if (a.status === 'APPROVED') $('#detail-content').insertAdjacentHTML('beforeend', user?.role === 'STUDENT' ? `<button class="button dark" data-register="${esc(a.id)}">报名参加</button>` : !user ? '<button class="button dark" data-login>登录后报名</button>' : '');
   showDetail();
 }
@@ -297,16 +297,23 @@ function shareActivity(id) {
   new QRCode($('#share-qr'), { text: url.href, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
   showDetail('share');
 }
-function downloadPoster() {
+async function downloadPoster() {
   if (!posterActivity) return;
   const a = posterActivity.activity, canvas = document.createElement('canvas'); canvas.width = 900; canvas.height = 1200;
   const ctx = canvas.getContext('2d'); ctx.fillStyle = '#e6ebdc'; ctx.fillRect(0, 0, 900, 1200);
   ctx.fillStyle = '#203b2d'; ctx.font = 'bold 54px sans-serif';
   const wrap = (text, x, y, width, lineHeight) => { let line = ''; for (const ch of text) { const next = line + ch; if (ctx.measureText(next).width > width && line) { ctx.fillText(line, x, y); y += lineHeight; line = ch; } else line = next; } ctx.fillText(line, x, y); return y + lineHeight; };
   const english = window.getCampusLanguage?.() === 'en';
+  let location = a.location;
+  if (english) {
+    location = window.activityTranslation?.('location', a.location) || window.cachedActivityTranslation?.(a.id, 'location', a.location) || '';
+    if (!location && /[\u3400-\u9fff]/.test(a.location)) location = await window.requestActivityTranslation(a.id, 'location', a.location) || '';
+    if (!location) { location = a.location; if (/[\u3400-\u9fff]/.test(a.location)) toast('Location translation unavailable; using the original.'); }
+  }
   let y = wrap(english ? (a.titleEn || window.activityTranslation?.('title', a.title) || window.cachedActivityTranslation?.(a.id, 'title', a.title) || a.title) : a.title, 70, 130, 760, 75); ctx.font = '30px sans-serif';
   const clubName = english ? (window.activityTranslation?.('club', posterActivity.clubName) || window.cachedActivityTranslation?.(a.id, 'club', posterActivity.clubName) || posterActivity.clubName) : posterActivity.clubName;
-  for (const line of [clubName + ' · ' + (window.translateUI?.(a.category) || a.category), (english ? 'Time: ' : '时间：') + a.startsAt.replace('T', ' '), (english ? 'Location: ' : '地点：') + a.location, (english ? 'Registration deadline: ' : '报名截止：') + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
+  const category = english ? (window.activityTranslation?.('category', a.category) || a.category) : a.category;
+  for (const line of [clubName + ' · ' + category, (english ? 'Time: ' : '时间：') + a.startsAt.replace('T', ' '), (english ? 'Location: ' : '地点：') + location, (english ? 'Registration deadline: ' : '报名截止：') + a.deadline.replace('T', ' ')]) y = wrap(line, 70, y + 25, 760, 45);
   ctx.fillStyle = '#fff'; ctx.fillRect(70, 780, 270, 270); const qr = $('#share-qr canvas');
   if (!qr) { toast('二维码尚未生成，请重试'); return; }
   ctx.drawImage(qr, 90, 800, 230, 230); ctx.fillStyle = '#203b2d'; ctx.font = '28px sans-serif'; ctx.fillText(english ? 'Scan to view activity' : '扫码查看活动', 380, 930);
@@ -330,7 +337,7 @@ document.addEventListener('click', async event => {
     try { const rows = await api(`/activities/${d.history}/history`); $('#detail-content').innerHTML = `<h2>活动修改记录</h2>` + (rows.length ? rows.map(r => `<p>${date(r.createdAt)}：${esc(r.summary)}</p>`).join('') : '<p>暂无修改记录</p>'); showDetail(); } catch (error) { toast(error.message); } return;
   }
   if (d.read) { try { await api(`/messages/${d.read}/read`, { method: 'PATCH' }); await render(); } catch (error) { toast(error.message); } return; }
-  if (button.id === 'poster-download') { downloadPoster(); return; }
+  if (button.id === 'poster-download') { await downloadPoster(); return; }
   if (d.edit) { const found = events.find(v => v.activity.id === d.edit); if (found) { $('#workspace').innerHTML = activityForm(found.activity); $('#workspace h2')?.focus(); } return; }
   if (!(d.register || d.cancel || d.participants || d.adminParticipants || d.enable || d.joinClub || button.id === 'logout')) return;
   button.disabled = true;
